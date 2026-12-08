@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Systems, One Question — CS 312 Study Guide</title>
+<meta name="description" content="A guided, interactive study companion to the comparative analysis of MEALF, the ELA Tutor, and a fuzzy-based intelligent tutoring system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main" style="position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:200" onfocus="this.style.left='1rem';this.style.top='1rem'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="brand" href="#start" aria-label="Three Systems, One Question — home">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M4 22V8l9-4 9 4v14"/>
+      <path d="M8 22v-7h10v7"/>
+      <path d="M4 14h18"/>
+    </svg>
+    <span>
+      <span class="brand-name">Three Systems, One Question</span>
+      <span class="brand-sub">CS 312 · Study companion</span>
+    </span>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="topbar-actions">
+    <button class="search-trigger" id="search-trigger" aria-label="Search the guide">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span>Search</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="progress-pill" aria-label="Sections completed">
+      <span>Progress</span><strong id="top-progress">0/7</strong>
+    </div>
+    <button class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar" aria-label="Study path">
+    <p class="nav-label">Study path</p>
+    <ul class="nav-list">
+      <li><a class="nav-link" data-nav="start" href="#start"><span class="n">00</span><span>Start here</span><span class="done">✓</span></a></li>
+      <li><a class="nav-link" data-nav="foundations" href="#foundations"><span class="n">01</span><span>Teacher's primer</span><span class="done">✓</span></a></li>
+      <li><a class="nav-link" data-nav="mealf" href="#mealf"><span class="n">02</span><span>MEALF</span><span class="done">✓</span></a></li>
+      <li><a class="nav-link" data-nav="ela" href="#ela"><span class="n">03</span><span>ELA Tutor</span><span class="done">✓</span></a></li>
+      <li><a class="nav-link" data-nav="fuzzy" href="#fuzzy"><span class="n">04</span><span>Fuzzy-based ITS</span><span class="done">✓</span></a></li>
+      <li><a class="nav-link" data-nav="compare" href="#compare"><span class="n">05</span><span>Comparison Lab</span><span class="done">✓</span></a></li>
+      <li><a class="nav-link" data-nav="synthesis" href="#synthesis"><span class="n">06</span><span>Synthesis</span><span class="done">✓</span></a></li>
+      <li><a class="nav-link" data-nav="exam" href="#exam"><span class="n">07</span><span>Exam Room</span><span class="done">✓</span></a></li>
+    </ul>
+
+    <p class="nav-label">Jump to</p>
+    <ul class="nav-sub">
+      <li><a href="#mealf-arch">MEALF architecture</a></li>
+      <li><a href="#ela-arch">ELA architecture</a></li>
+      <li><a href="#fuzzy-arch">Fuzzy architecture</a></li>
+      <li><a href="#compare-fit">Which one fits?</a></li>
+      <li><a href="#cheat">Cheat sheet</a></li>
+      <li><a href="#refs">Reference library</a></li>
+    </ul>
+
+    <div class="side-card">
+      <div class="ring-row">
+        <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="track" cx="22" cy="22" r="18"/>
+          <circle class="fill" id="progress-ring-fill" cx="22" cy="22" r="18"/>
+        </svg>
+        <div class="ring-meta"><strong id="progress-count">0 / 7</strong>sections complete</div>
+      </div>
+      <p style="margin-top:.7rem">Mark a section complete at the end of each study. Your place is saved in this browser only.</p>
+    </div>
+
+    <p class="nav-label" style="margin-top:1.6rem">Source</p>
+    <p style="font-size:.72rem;color:var(--muted);line-height:1.55;padding-left:.55rem">
+      Page references point to the printed pages of the final project document. Figure and table references also give the original paper's page.
+    </p>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="content" id="main">
+    <div class="wrap">
+
+      <!-- ============ 00 · HERO ============ -->
+      <section id="start" class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">CS 312 · Architecture and Organization · Final Project</p>
+            <h1>Three systems.<br>One question.<br><em>How does a machine teach?</em></h1>
+            <p class="lede">A guided study companion to the comparative analysis of <strong>MEALF</strong>, the <strong>ELA Tutor</strong>, and a <strong>fuzzy-based ITS</strong>. Read the chapters, click the architectures apart, trace a learner through each one, and walk into the defense knowing not just <em>what</em> each system does — but <em>why</em> it was built that way.</p>
+            <div class="hero-actions">
+              <a class="btn accent" href="#foundations">Start the guided path
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn ghost" href="#compare">See the comparison</a>
+            </div>
+            <div class="hero-meta">
+              <span><strong>3</strong> studies</span>
+              <span><strong>5</strong> chapters</span>
+              <span><strong>30</strong> exhibits</span>
+              <span><strong>101</strong> pages mapped</span>
+            </div>
+          </div>
+
+          <div class="loop-fig" aria-label="The five-part adaptive learning loop">
+            <svg class="loop-svg" viewBox="0 0 360 360" role="img" aria-labelledby="loop-title loop-desc">
+              <title id="loop-title">The adaptive learning loop</title>
+              <desc id="loop-desc">Learner to learner model to decision to interface to feedback and back to the learner.</desc>
+              <defs>
+                <marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 0 L7 4 L0 8 z" fill="var(--rule-strong)"/>
+                </marker>
+              </defs>
+              <circle cx="180" cy="180" r="120" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 6"/>
+              <path class="edge" d="M224.96 68.73 A 120 120 0 0 1 271.93 102.87" marker-end="url(#ar)"/>
+              <path class="edge" d="M299.7 188.4 A 120 120 0 0 1 281.8 243.6" marker-end="url(#ar)"/>
+              <path class="edge" d="M209 296.4 A 120 120 0 0 1 151 296.4" marker-end="url(#ar)"/>
+              <path class="edge" d="M78.2 243.6 A 120 120 0 0 1 60.3 188.4" marker-end="url(#ar)"/>
+              <path class="edge" d="M88.1 102.9 A 120 120 0 0 1 135 68.7" marker-end="url(#ar)"/>
+
+              <g>
+                <rect class="node" x="134" y="43" width="92" height="34" rx="2"/>
+                <text x="180" y="64" text-anchor="middle">LEARNER</text>
+              </g>
+              <g>
+                <rect class="node" x="248" y="126" width="92" height="34" rx="2"/>
+                <text x="294" y="147" text-anchor="middle">MODEL</text>
+              </g>
+              <g>
+                <rect class="node" x="204" y="260" width="92" height="34" rx="2"/>
+                <text x="250" y="281" text-anchor="middle">DECIDE</text>
+              </g>
+              <g>
+                <rect class="node" x="64" y="260" width="92" height="34" rx="2"/>
+                <text x="110" y="281" text-anchor="middle">DELIVER</text>
+              </g>
+              <g>
+                <rect class="node" x="20" y="126" width="92" height="34" rx="2"/>
+                <text x="66" y="147" text-anchor="middle">FEEDBACK</text>
+              </g>
+
+              <circle cx="180" cy="180" r="52" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1"/>
+              <text x="180" y="176" text-anchor="middle" class="cap" style="font-size:7px;letter-spacing:.14em">ADAPTIVE</text>
+              <text x="180" y="190" text-anchor="middle" class="cap" style="font-size:7px;letter-spacing:.14em">LOOP</text>
+            </svg>
+            <p class="loop-caption">Every architecture in the document is a variation on this loop</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:3.4rem">
+          <div class="card">
+            <div class="card-kicker">Study 01 · Boumediene 2026</div>
+            <h4>MEALF</h4>
+            <p>Evidence-rich, explanation-first, teacher-controlled. Four data modalities and a five-layer pipeline built to make adaptation defensible.</p>
+            <div class="pill-row"><span class="pill accent">Multimodal</span><span class="pill">XAI</span><span class="pill">Human-in-the-loop</span></div>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Study 02 · López-Goyez 2026</div>
+            <h4>ELA Tutor</h4>
+            <p>Deployable, conversational, RL-routed. A multi-agent tutor that plugs into Moodle and separates deciding from writing.</p>
+            <div class="pill-row"><span class="pill blue">Moodle</span><span class="pill">Multi-agent</span><span class="pill">Reinforcement learning</span></div>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Study 03 · Chrysafiadi 2023</div>
+            <h4>Fuzzy-based ITS</h4>
+            <p>Compact, rule-based, efficient. Four fuzzy sets and 31 chapters that sequence programming lessons with almost no infrastructure.</p>
+            <div class="pill-row"><span class="pill green">Fuzzy logic</span><span class="pill">Rule-based</span><span class="pill">Low cost</span></div>
+          </div>
+        </div>
+
+        <div class="board" style="margin-top:1.4rem">
+          <div class="board-top"><span class="board-title">How to use this guide</span><span class="mono muted">Four passes, not one</span></div>
+          <div class="grid grid-4">
+            <div><div class="card-kicker">Pass 1</div><h4 style="margin-bottom:.3rem">Read the lesson</h4><p class="small muted" style="margin:0">Teacher-style explanation with page references. Each study follows the same shape: problem → method → architecture → results → limits.</p></div>
+            <div><div class="card-kicker">Pass 2</div><h4 style="margin-bottom:.3rem">Touch the architecture</h4><p class="small muted" style="margin:0">Click every layer, agent, and component. Then press <em>Trace the learner</em> and follow one concrete student through the pipeline.</p></div>
+            <div><div class="card-kicker">Pass 3</div><h4 style="margin-bottom:.3rem">Check yourself</h4><p class="small muted" style="margin:0">The quiz gives an explanation for every answer. Flashcards and the glossary handle the vocabulary you must say out loud.</p></div>
+            <div><div class="card-kicker">Pass 4</div><h4 style="margin-bottom:.3rem">Defend it</h4><p class="small muted" style="margin:0">Use the ledgers, the cheat sheet, and the model answers. The goal is a claim you can support, not a memorized paragraph.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01 · FOUNDATIONS ============ -->
+      <section id="foundations" class="section">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <p class="eyebrow">Before the case studies</p>
+          <h2>The teacher's primer</h2>
+          <p class="lede">Nine ideas do most of the work in this document. Learn them here and the three architectures stop looking like three unrelated diagrams — they become three answers to the same design question.</p>
+          <div class="sec-meta"><span>Concepts</span><span>No document pages — assembled from Chapters II–IV</span></div>
+        </div>
+
+        <div class="sub" id="loop">
+          <p class="kicker">1.1 · The spine</p>
+          <h3>Every system is the same loop, arranged differently</h3>
+          <div class="prose">
+            <p>Strip away the technology names and all three systems do five things: they watch the learner, build a model of what that learner knows, decide what to do next, deliver something, and feed the result back into the model. The loop is the architecture. The interesting differences are <em>what evidence enters</em>, <em>where the intelligence sits</em>, and <em>how much a human can see and change</em>.</p>
+          </div>
+
+          <div class="board">
+            <div class="chain">
+              <div class="step"><span class="s-n">01</span><strong>Learner acts</strong><span>answers, writes, speaks, reads, clicks</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">02</span><strong>Model updates</strong><span>knowledge, gaps, pace, affect</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">03</span><strong>Decision</strong><span>rules, ML, RL, or an LLM</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">04</span><strong>Interface</strong><span>activity, explanation, tone</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">05</span><strong>Feedback</strong><span>reward, override, next test</span></div>
+            </div>
+            <p class="mono muted" style="margin:.9rem 0 0;font-size:.62rem">Step 05 returns to step 01. Remove any box and the system stops being adaptive.</p>
+          </div>
+
+          <div class="callout exam">
+            <div class="tag">Exam tip</div>
+            <p>If you are asked to compare the architectures, open with this loop. It gives you a neutral skeleton, and it makes the real answer obvious: all three share the skeleton, so the comparison is about <strong>where the intelligence lives and what evidence feeds it</strong>, not about which one “has AI.”</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-its">
+          <p class="kicker">1.2 · Three words people confuse</p>
+          <h3>Adaptive learning, an ITS, and an LMS are not the same thing</h3>
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-kicker">Goal</div>
+              <h4>Adaptive learning</h4>
+              <p>Instruction that changes its sequence, difficulty, or support based on what the learner does. It is a <em>goal</em>, not a technology — rules, fuzzy logic, and machine learning can all achieve it.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">System</div>
+              <h4>Intelligent Tutoring System</h4>
+              <p>A system that models the learner, the subject, and teaching decisions well enough to individualise instruction. All three studies are ITS variants, even when they call themselves a “framework” or a “tutor.”</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Container</div>
+              <h4>Learning Management System</h4>
+              <p>The platform that hosts courses, files, quizzes, and grades — Moodle, Canvas, Blackboard. It stores the course. It does not, by itself, decide what this student should do next.</p>
+            </div>
+          </div>
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“ELA Tutor is a Moodle plugin, so Moodle is the intelligent part.” No. In the ELA architecture, Moodle supplies <strong>context</strong> — courses, activities, progress. The adaptive decisions live in the middleware, the router, the agents, and the RL module. Moodle is the library, not the tutor.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-model">
+          <p class="kicker">1.3 · The centre of gravity</p>
+          <h3>The learner model is what makes adaptation possible</h3>
+          <div class="prose">
+            <p>A learner model is the system's stored picture of one student. At minimum it holds a knowledge state: which concepts are mastered, which are shaky, which are missing. Richer models add misconceptions, pace, engagement, affect, and the history of what worked. Every architecture in the document separates this model from the logic that chooses what to teach — that separation is the single most repeated structural claim in Chapter IV.</p>
+            <p>The model is also the system's weakest point. A wrong model produces confident wrong teaching. This is why MEALF shows teachers the evidence and the prediction confidence, and why the fuzzy ITS keeps its knowledge state inspectable as four membership values rather than one opaque score.</p>
+          </div>
+          <div class="grid grid-4" style="margin-top:1.2rem">
+            <div class="card flat"><div class="card-kicker">Stores</div><h4>Knowledge</h4><p>Concept mastery, prerequisites, misconceptions.</p></div>
+            <div class="card flat"><div class="card-kicker">Stores</div><h4>Behaviour</h4><p>Time-on-task, help-seeking, resource use, persistence.</p></div>
+            <div class="card flat"><div class="card-kicker">Stores</div><h4>Affect</h4><p>Confidence, frustration, sentiment — ELA infers this from text.</p></div>
+            <div class="card flat"><div class="card-kicker">Stores</div><h4>History</h4><p>What was tried, what was accepted, what was ignored.</p></div>
+          </div>
+          <div class="callout teacher">
+            <div class="tag">Teacher's note</div>
+            <p>When you evaluate an adaptive system, ask two questions about its learner model: <strong>what does it claim to know about the student, and how would anyone check that claim?</strong> A model with no inspectable evidence is a black box with a friendly interface.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-domain">
+          <p class="kicker">1.4 · The subject has a shape</p>
+          <h3>Domain models and why dependencies matter</h3>
+          <div class="prose">
+            <p>The domain model is the structure of what is being taught: the concepts, the learning material, and — crucially — the dependencies between concepts. In programming, you cannot meaningfully study loops before you understand variables and conditionals. A domain model that records those links lets one test result update the estimate for related topics, not just the topic that was tested.</p>
+          </div>
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.7rem">A small dependency chain, in the style of the fuzzy ITS</p>
+            <div class="chain">
+              <div class="step"><strong>Variables</strong><span>store a value</span></div>
+              <div class="arrow">→</div>
+              <div class="step"><strong>Operators</strong><span>combine values</span></div>
+              <div class="arrow">→</div>
+              <div class="step"><strong>Conditionals</strong><span>choose a path</span></div>
+              <div class="arrow">→</div>
+              <div class="step"><strong>Loops</strong><span>repeat a path</span></div>
+              <div class="arrow">→</div>
+              <div class="step"><strong>Arrays</strong><span>repeat over data</span></div>
+            </div>
+            <p class="mono muted" style="margin:.9rem 0 0;font-size:.62rem">A weak result on conditionals should lower confidence in loops and arrays. A strong result on arrays says little about variables — the arrow only points one way.</p>
+          </div>
+          <div class="callout remember">
+            <div class="tag">Remember this</div>
+            <p>The fuzzy ITS has <strong>31 chapters</strong> and a dependency network. That network is the reason a single test score can revise the estimate for many concepts at once. Without it, the system would need a separate test for every topic.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-intelligence">
+          <p class="kicker">1.5 · The real difference</p>
+          <h3>Rules, machine learning, or reinforcement learning?</h3>
+          <div class="prose">
+            <p>This is the comparison the whole document is built around. Each system answers “what should this learner do next?” with a different kind of intelligence. None is universally better; each buys something and pays for it somewhere else.</p>
+          </div>
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-kicker">Fuzzy ITS · expert rules</div>
+              <h4>If–then, written in advance</h4>
+              <p>Experts define the membership functions and the rules. The system applies them consistently. Transparent, cheap, predictable — and fixed. It does not learn from interaction.</p>
+              <div class="pill-row"><span class="pill green">Transparent</span><span class="pill">Cheap</span><span class="pill">Static</span></div>
+            </div>
+            <div class="card">
+              <div class="card-kicker">MEALF · supervised ML + XAI</div>
+              <h4>Learn from evidence, then explain</h4>
+              <p>A Random Forest predicts proficiency; a Decision Tree proposes rules; LIME and SHAP show which features drove the output. Rich, evidence-based, explainable — and expensive in data, hardware, and training.</p>
+              <div class="pill-row"><span class="pill accent">Evidence-rich</span><span class="pill">Explainable</span><span class="pill">Costly</span></div>
+            </div>
+            <div class="card">
+              <div class="card-kicker">ELA Tutor · RL + agents + LLM</div>
+              <h4>Learn the strategy, generate the words</h4>
+              <p>A router chooses agents; a Meta-Agent learns which choice earns reward; an LLM writes the response. Flexible and deployable — but dependent on an external model and on guardrails such as confidence gating.</p>
+              <div class="pill-row"><span class="pill blue">Adaptive</span><span class="pill">Deployable</span><span class="pill">Opaque risk</span></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>How the three kinds of intelligence compare on the criteria that matter in Chapter IV</caption>
+              <thead><tr><th>Criterion</th><th>Expert rules (fuzzy)</th><th>Supervised ML (MEALF)</th><th>RL + LLM (ELA)</th></tr></thead>
+              <tbody>
+                <tr><td>Transparency</td><td class="win">High — rules are readable</td><td>Medium — post-hoc explanations</td><td>Medium — separation and logging</td></tr>
+                <tr><td>Data needed</td><td class="win">Almost none</td><td>Large, multimodal</td><td>Interaction history + LLM access</td></tr>
+                <tr><td>Adapts over time</td><td class="lose">No — fixed rules</td><td>Yes, when models are retrained</td><td class="win">Yes, online Q-updates</td></tr>
+                <tr><td>Cost to run</td><td class="win">Low</td><td>High — sensors, storage, ML</td><td>Medium — containers + API calls</td></tr>
+                <tr><td>Main failure mode</td><td>Too coarse; cannot handle novelty</td><td>Bundled effects; infrastructure</td><td>Simulation-only evidence; keyword rewards</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub" id="f-xai">
+          <p class="kicker">1.6 · Making a model answer “why”</p>
+          <h3>Explainable AI, without the maths</h3>
+          <div class="prose">
+            <p>Some models are <strong>intrinsic</strong> — their structure is the explanation. A Decision Tree is a flowchart; you can read the rule. Others are <strong>post-hoc</strong>: the model is opaque, and a separate method estimates why it produced a particular output. MEALF uses both kinds deliberately. The authors did not pick the most accurate model available; they picked models whose output a teacher could act on.</p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card"><div class="card-kicker">Intrinsic · prediction</div><h4>Random Forest</h4><p>Many decision trees vote. Strong prediction and a usable feature-importance ranking. MEALF uses it to estimate proficiency and identify skill gaps.</p></div>
+            <div class="card"><div class="card-kicker">Intrinsic · rationale</div><h4>Decision Tree</h4><p>A readable if–then structure. MEALF uses it to turn a prediction into a pedagogical suggestion a teacher can inspect.</p></div>
+            <div class="card"><div class="card-kicker">Post-hoc · local</div><h4>LIME</h4><p>Explains <em>one</em> prediction by perturbing the input and watching the output move. It answers “why this learner, this time?”</p></div>
+            <div class="card"><div class="card-kicker">Post-hoc · attribution</div><h4>SHAP</h4><p>Assigns each feature a contribution to the prediction, using Shapley values. It answers “how much did each piece of evidence matter?”</p></div>
+          </div>
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“LIME and SHAP make the model accurate.” They do not. They make an existing model's output more interpretable. They can also disagree with each other, and a post-hoc explanation is an approximation, not a guarantee. That is why MEALF pairs them with intrinsic models and a teacher who can override.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-fuzzy">
+          <p class="kicker">1.7 · Degrees, not yes/no</p>
+          <h3>Fuzzy logic in one page</h3>
+          <div class="prose">
+            <p>Ordinary logic says a student either knows a concept or does not. Fuzzy logic says mastery is a matter of degree. A test score of 73 out of 100 does not become “pass”; it becomes roughly <strong>0.4 Insufficiently Known</strong> and <strong>0.6 Known</strong>. The learner is partly in two sets at once. That is not a bug — it is a more honest representation of partial knowledge, and it lets the system recommend a review without pretending the learner knows nothing.</p>
+            <p>The fuzzy ITS uses four sets: <em>Unknown</em>, <em>Insufficiently Known</em>, <em>Known</em>, and <em>Learned</em>. Trapezoidal membership functions convert a score into four numbers. A rule base then combines those numbers with the concept dependencies to update the learner's knowledge, and a sequence definer chooses what to teach next.</p>
+          </div>
+
+          <div class="demo" id="fuzzy-demo">
+            <div class="demo-head">
+              <h4>Try it: score → membership</h4>
+              <span class="mono">drag the score · watch the four sets</span>
+            </div>
+            <svg class="fuzzy-plot" id="fuzzy-plot" viewBox="0 0 420 170" role="img" aria-label="Fuzzy membership curves for four knowledge sets"></svg>
+            <div class="slider-row">
+              <label for="fuzzy-score" class="mono muted">Test score</label>
+              <input id="fuzzy-score" type="range" min="0" max="100" value="73" step="1" aria-label="Test score from 0 to 100">
+              <span class="score-badge" id="fuzzy-score-label">73 / 100</span>
+            </div>
+            <div class="membership">
+              <div class="mem unknown" data-set="unknown"><span class="ml">Unknown</span><span class="mv">0.00</span><div class="bar"><i></i></div></div>
+              <div class="mem ik" data-set="ik"><span class="ml">Insufficiently Known</span><span class="mv">0.40</span><div class="bar"><i></i></div></div>
+              <div class="mem known" data-set="known"><span class="ml">Known</span><span class="mv">0.60</span><div class="bar"><i></i></div></div>
+              <div class="mem learned" data-set="learned"><span class="ml">Learned</span><span class="mv">0.00</span><div class="bar"><i></i></div></div>
+            </div>
+            <p class="demo-note"><strong>Honesty note:</strong> the document reports the four bands and the worked example (73 → 0.4 / 0.6), but not the exact breakpoints. These curves are an illustrative partition calibrated to that example. Do not quote the breakpoints as the paper's formula.</p>
+          </div>
+
+          <div class="callout exam">
+            <div class="tag">Exam tip</div>
+            <p>If you are asked why fuzzy logic suits knowledge modelling, do not say “because it is more accurate.” Say: <strong>because mastery is gradual, and fuzzy sets represent partial membership explicitly instead of forcing a pass/fail decision.</strong> Then give the 73 → 0.4/0.6 example.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-rl">
+          <p class="kicker">1.8 · Learning by reward</p>
+          <h3>Reinforcement learning in one page</h3>
+          <div class="prose">
+            <p>Reinforcement learning is trial, reward, and repetition. The agent is in a <strong>state</strong> (what it believes about the learner), takes an <strong>action</strong> (which tutoring strategy to use), receives a <strong>reward</strong> (how well the interaction went), and updates the value of that action in that state. The learned rule mapping states to actions is the <strong>policy</strong>.</p>
+            <p>ELA Tutor uses a deliberately simple version: tabular Q-learning with incremental averaging. State = estimated knowledge × inferred sentiment. Action = the tutoring strategy / agent to invoke. Reward = +1, 0, or −1. The update is <span class="mono">Q ← Q + (r − Q) / n</span>. When there is not enough evidence, the router falls back to safe heuristics — <strong>confidence gating</strong> — because random exploration with real students is not acceptable.</p>
+          </div>
+
+          <div class="demo">
+            <div class="demo-head">
+              <h4>Try it: teach the meta-agent</h4>
+              <span class="mono">give a reward · watch Q move</span>
+            </div>
+            <div class="rl-grid">
+              <div>
+                <table class="rl-table">
+                  <thead><tr><th>Strategy</th><th>Q-value</th><th>Reward</th></tr></thead>
+                  <tbody id="rl-body"></tbody>
+                </table>
+                <p class="demo-note">Start at Q = 0.50. A positive reward pulls Q up; a negative reward pulls it down. The first reward moves it most; later rewards move it less, because the average is already built.</p>
+              </div>
+              <div>
+                <div class="rl-log" id="rl-log" aria-live="polite"></div>
+                <div class="rl-formula">Q ← Q + (r − Q) / n</div>
+                <button class="btn small ghost" id="rl-reset" style="margin-top:.5rem">Reset the sandbox</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“The Meta-Agent writes the answer.” It does not. It selects the strategy and the agents; the LLM generates the language. The paper separates these on purpose: <strong>decision-making is not content generation</strong>. That separation is what makes the system traceable.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-mas">
+          <p class="kicker">1.9 · Many specialists, one answer</p>
+          <h3>Multi-agent systems, orchestration, and containers</h3>
+          <div class="prose">
+            <p>A multi-agent system splits one job into several specialised agents. In ELA Tutor, the pedagogical agent explains theory, the technical agent produces code and practice, the analysis agent reads performance, the empathetic agent adjusts tone, and the ethical agent checks the draft. A router decides which ones to call. The alternative — one giant prompt — is harder to test, harder to replace, and harder to audit.</p>
+            <p>The cost of splitting is coordination. That is what <strong>orchestration</strong> is for: n8n sequences the API, the agents, the RL module, the database, and the external LLM. Each component runs in a <strong>Docker container</strong>, so it can be replaced or scaled without rebuilding the whole system. This is a <strong>microservices</strong> architecture: modularity and deployability in exchange for more moving parts, more latency, and more places for a failure to hide.</p>
+          </div>
+          <div class="callout teacher">
+            <div class="tag">Teacher's note</div>
+            <p>A multi-agent system is an <strong>organisational chart</strong>, not a single brain. When you describe it, name the router, name the specialists, and name the coordination layer. “It uses AI agents” is not an architecture description.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="f-research">
+          <p class="kicker">1.10 · Reading the evidence</p>
+          <h3>How to judge what each study can actually claim</h3>
+          <div class="prose">
+            <p>The three papers use different research designs, and that difference matters as much as the architectures. A study with a control group can support a causal claim; a satisfaction questionnaire cannot. Learn to read the design before you read the result.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>The three evaluations side by side</caption>
+              <thead><tr><th>Question</th><th>MEALF</th><th>ELA Tutor</th><th>Fuzzy ITS</th></tr></thead>
+              <tbody>
+                <tr><td>Design</td><td>Convergent parallel mixed methods; partially randomised quasi-experimental pretest–posttest control group</td><td>Applied design–develop–evaluate; questionnaire + simulated RL case study</td><td>Quantitative experimental; two groups; post-use test</td></tr>
+                <tr><td>Participants</td><td>100 students (50/50), 15 teachers, 3 universities, 16 weeks</td><td>150 undergraduates, 3 phases, one term</td><td>140 students (70/70), one university, 6 weeks</td></tr>
+                <tr><td>Control</td><td>Yes — conventional adaptive apps without MEALF's profiles, explanations, or teacher interface</td><td>No control group; no pre/post learning test</td><td>Yes — identical system with the fuzzy mechanism off</td></tr>
+                <tr><td>Strongest claim</td><td class="win">Learning gain + transparency</td><td class="win">Acceptance + technical feasibility</td><td class="win">Efficiency + accuracy + retention</td></tr>
+                <tr><td>Weakest point</td><td>Bundled intervention; one country</td><td>No learning outcome measured</td><td>Fixed rules; one domain; short study</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-2" style="margin-top:1.2rem">
+            <div class="card flat">
+              <div class="card-kicker">Vocabulary</div>
+              <h4>p-value vs effect size</h4>
+              <p>A p-value estimates how surprising the data would be if there were no effect. An effect size says how <em>large</em> the difference is. MEALF reports both: t(98) = 5.55, p &lt; .001, d = 1.11. A result can be statistically significant and practically trivial — always ask for the size.</p>
+            </div>
+            <div class="card flat">
+              <div class="card-kicker">Vocabulary</div>
+              <h4>Parametric vs non-parametric</h4>
+              <p>t-tests assume roughly normal, interval data. Likert scales are ordinal, and dropout is binary, so Mann–Whitney U and Kruskal–Wallis are safer for those. The document itself flags the fuzzy study's use of t-tests on Likert and binary data as questionable.</p>
+            </div>
+          </div>
+          <div class="callout exam">
+            <div class="tag">Exam tip</div>
+            <p>Never say “the study proves the system works.” Say what the design supports: <strong>“MEALF shows a learning gain for the bundled intervention; ELA shows acceptance and technical feasibility; the fuzzy ITS shows efficiency and accuracy against a matched control.”</strong> That sentence is worth more than any single number.</p>
+          </div>
+        </div>
+
+        <div class="complete-row">
+          <button class="btn small ghost" data-complete="foundations">Mark section complete</button>
+          <span class="hint">Primer done? The three case studies each take about 12 minutes.</span>
+        </div>
+      </section>
+
+      <!-- ============ 02 · MEALF ============ -->
+      <section id="mealf" class="section">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <p class="eyebrow">Study 01 · Boumediene, Aljohani &amp; Bouakkaz (2026)</p>
+          <h2>MEALF: make the evidence explain itself</h2>
+          <p class="lede">A five-layer pipeline that watches four kinds of learner evidence, turns it into an explained recommendation, and leaves the final decision with the teacher. It has the strongest measured learning gain in the document — and the heaviest infrastructure bill.</p>
+          <div class="sec-meta">
+            <span>Doc pp. 5–14 · 48–52</span>
+            <span>Acta Psychologica 270, 107964</span>
+            <span>18 pages</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="v">100</span><span class="l">students · 50 experimental / 50 control</span></div>
+          <div class="stat"><span class="v">16</span><span class="l">weeks · 3 Algerian universities</span></div>
+          <div class="stat"><span class="v">4</span><span class="l">data modalities · text, speech, gaze, behaviour</span></div>
+          <div class="stat"><span class="v">d = 1.11</span><span class="l">effect size on overall proficiency</span></div>
+        </div>
+        <p class="mono muted" style="font-size:.62rem;margin-top:-.4rem">Spelling note: the document uses both “MEALF” and “MAELF”. This guide follows the source paper's spelling, MEALF.</p>
+
+        <div class="sub" id="mealf-method">
+          <p class="kicker">2.1 · The problem and the method</p>
+          <h3>They were not testing whether AI can teach. They were testing whether it can explain itself.</h3>
+          <div class="prose">
+            <p>The starting contradiction is simple: adaptive systems can individualise instruction, but their decisions are often opaque. If a learner cannot see why the system recommended a task, the recommendation can feel arbitrary and undermine metacognition. If a teacher cannot see the evidence, the system can feel like a threat to professional judgement. MEALF's hypothesis was that <strong>explainability plus teacher control</strong> would improve both learning and trust.</p>
+            <p>The design is a <strong>convergent parallel mixed-methods</strong> study wrapped around a <strong>partially randomised quasi-experimental pretest–posttest control-group</strong> design. Students were randomised to conditions after stratification by university; teachers, classes, and institutional schedules were not randomised. That is why the authors call it “partially” randomised — and it is why you should treat the teacher-level findings as suggestive rather than causal.</p>
+          </div>
+
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.8rem">The 16-week intervention</p>
+            <div class="timeline">
+              <div class="tl-item"><span class="when">Week 0 · baseline</span><h4>Pretest and questionnaires</h4><p>Language proficiency and learning motivation measured before any intervention. Teachers complete 12 hours of technology-supported instruction training; the experimental teachers get extra practice reading dashboards and judging recommendations.</p></div>
+              <div class="tl-item"><span class="when">Weeks 1–16 · intervention</span><h4>MEALF vs conventional adaptive apps</h4><p>The experimental group works inside the MEALF prototype: multimodal capture, explained recommendations, teacher dashboard. The control group follows the same curriculum with off-the-shelf adaptive vocabulary and grammar apps — no multimodal profile, no explanations, no teacher interface.</p></div>
+              <div class="tl-item"><span class="when">Week 8 · midpoint</span><h4>Interim interviews and observations</h4><p>24 students (12 per condition) and all 15 teachers are interviewed. Eight classroom observations per condition, each 90 minutes. Teachers keep weekly reflective journals.</p></div>
+              <div class="tl-item"><span class="when">Week 16 · endpoint</span><h4>Post-test and final interviews</h4><p>Proficiency, engagement, and metacognitive reading-strategy awareness are measured again. Final interviews are conducted. System logs record recommendation acceptance, rejection, explanation use, dashboard use, and teacher override.</p></div>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-top:1.2rem">
+            <div class="card flat"><div class="card-kicker">Who</div><h4>100 students</h4><p>Purposively sampled EFL undergraduates at CEFR B1–B2, with digital competence and willingness to participate. Stratified by university, then randomised 50/50.</p></div>
+            <div class="card flat"><div class="card-kicker">Who</div><h4>15 teachers</h4><p>All trained for 12 hours. The experimental teachers also practised interpreting dashboards and accepting, refuting, or revising recommendations.</p></div>
+            <div class="card flat"><div class="card-kicker">Where</div><h4>Three universities</h4><p>Algeria, 2024–2025 academic year. Different campuses, schedules, connectivity, and classroom cultures — which becomes important in the limitations.</p></div>
+          </div>
+
+          <div class="callout teacher">
+            <div class="tag">Teacher's note</div>
+            <p>The control group is not “no teaching.” It is the same curriculum with conventional adaptive vocabulary and grammar apps. That makes the comparison fairer than a no-treatment control — but it also means the measured gain is the <em>added value of MEALF's specific features</em>, not the value of adaptive learning in general.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="mealf-arch">
+          <p class="kicker">2.2 · The architecture</p>
+          <h3>Five layers, one direction forward and one loop back</h3>
+          <div class="prose">
+            <p>Read the architecture as a sentence: <strong>evidence is collected, fused and explained, turned into recommendations, shown differently to each stakeholder, and corrected by humans before the next cycle.</strong> Each layer has one job, and the output of one is the input of the next. The human-centred principles — teacher agency, transparency, privacy, fairness — are not a layer; they constrain all five.</p>
+          </div>
+
+          <div class="board" data-diagram="mealf" id="mealf-trace">
+            <div class="board-top">
+              <span class="board-title">Interactive · click a layer</span>
+              <span class="mono muted">Fig. 3.1 · Doc p. 51</span>
+            </div>
+            <div class="diagram-layout">
+              <div class="layers">
+                <button class="layer" data-node="collect">
+                  <span class="lnum">1</span>
+                  <span><span class="ltitle">Multimodal data collection</span><span class="lrole">Four evidence streams, captured while the learner works</span></span>
+                  <span class="lchips"><span>text</span><span>speech</span><span>gaze</span><span>behaviour</span></span>
+                </button>
+                <button class="layer" data-node="xai">
+                  <span class="lnum">2</span>
+                  <span><span class="ltitle">Explainable AI engine</span><span class="lrole">Fuse the streams, predict, and attribute the prediction</span></span>
+                  <span class="lchips"><span>RF</span><span>DT</span><span>LIME</span><span>SHAP</span></span>
+                </button>
+                <button class="layer" data-node="rec">
+                  <span class="lnum">3</span>
+                  <span><span class="ltitle">Adaptive recommendation system</span><span class="lrole">Turn predictions into activities, advice, and peer matches</span></span>
+                  <span class="lchips"><span>learner</span><span>teacher</span><span>peers</span></span>
+                </button>
+                <button class="layer" data-node="ui">
+                  <span class="lnum">4</span>
+                  <span><span class="ltitle">Explainability interface layer</span><span class="lrole">Different explanations for learners, teachers, administrators</span></span>
+                  <span class="lchips"><span>dashboard</span><span>confidence</span><span>override</span></span>
+                </button>
+                <button class="layer" data-node="feedback">
+                  <span class="lnum">5</span>
+                  <span><span class="ltitle">Feedback, adaptation &amp; improvement</span><span class="lrole">Human responses update the models and rules</span></span>
+                  <span class="lchips"><span>accept</span><span>modify</span><span>reject</span></span>
+                </button>
+              </div>
+              <aside class="detail" data-detail aria-live="polite"></aside>
+            </div>
+            <div class="trace">
+              <div class="trace-row">
+                <button class="btn small ghost" data-trace-prev disabled>Back</button>
+                <button class="btn small accent" data-trace-next>Trace the learner</button>
+                <div class="trace-dots" data-trace-dots aria-hidden="true"></div>
+              </div>
+              <p class="trace-text" data-trace-text aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-top:1.2rem">
+            <div class="card flat"><div class="card-kicker">Design choice</div><h4>Lineage is preserved</h4><p>Every indicator keeps its origin, so the interface can show which evidence produced a recommendation. This is the technical condition for an honest explanation.</p></div>
+            <div class="card flat"><div class="card-kicker">Design choice</div><h4>Three audiences</h4><p>Learners get plain-language reasons; teachers get evidence, weights, and confidence; administrators get aggregate, de-identified measures. One decision, three levels of detail.</p></div>
+            <div class="card flat"><div class="card-kicker">Design choice</div><h4>Override is structural</h4><p>Teacher accept / modify / reject is part of the architecture, not a settings toggle. The system is decision support, not an autonomous decision-maker.</p></div>
+          </div>
+
+          <div class="callout remember">
+            <div class="tag">Remember this</div>
+            <p>The five layers are a <strong>pipeline</strong>, but the feedback arrow is what makes it adaptive. Without layer 5, MEALF would be a very elaborate diagnostic report. The loop is the architecture.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="mealf-results">
+          <p class="kicker">2.3 · What happened</p>
+          <h3>The learning gain is real, large, and bundled</h3>
+          <div class="prose">
+            <p>The experimental group gained <strong>12.4 points</strong> in overall proficiency; the control group gained <strong>7.1</strong>. The difference is 5.3 points, t(98) = 5.55, p &lt; .001, Cohen's d = 1.11 — a large effect. Every sub-skill moved in the same direction, and writing quality showed the largest effect (d = 1.25).</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data compact">
+              <caption>Table 2.2 · Language proficiency outcomes (M with SD in parentheses)</caption>
+              <thead>
+                <tr><th>Measure</th><th>Exp. pre</th><th>Exp. post</th><th>Exp. gain</th><th>Ctrl pre</th><th>Ctrl post</th><th>Ctrl gain</th><th>t(98)</th><th>p</th><th>d</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Overall proficiency</strong></td><td class="num">62.4 (8.2)</td><td class="num">74.8 (7.6)</td><td class="num win">12.4 (4.3)</td><td class="num">61.8 (8.5)</td><td class="num">68.9 (8.1)</td><td class="num">7.1 (5.2)</td><td class="num">5.55</td><td class="num">&lt;.001</td><td class="num">1.11</td></tr>
+                <tr><td>Grammar</td><td class="num">58.6 (9.1)</td><td class="num">72.3 (8.4)</td><td class="num">13.7 (5.1)</td><td class="num">59.1 (8.8)</td><td class="num">67.5 (9.2)</td><td class="num">8.4 (6.3)</td><td class="num">4.62</td><td class="num">&lt;.001</td><td class="num">0.92</td></tr>
+                <tr><td>Vocabulary</td><td class="num">64.2 (7.9)</td><td class="num">76.1 (7.2)</td><td class="num">11.9 (4.8)</td><td class="num">63.5 (8.3)</td><td class="num">69.8 (8.5)</td><td class="num">6.3 (5.9)</td><td class="num">5.21</td><td class="num">&lt;.001</td><td class="num">1.04</td></tr>
+                <tr><td>Reading</td><td class="num">65.8 (8.6)</td><td class="num">77.2 (7.9)</td><td class="num">11.4 (5.2)</td><td class="num">64.9 (9.1)</td><td class="num">71.3 (8.7)</td><td class="num">6.4 (6.1)</td><td class="num">4.41</td><td class="num">&lt;.001</td><td class="num">0.88</td></tr>
+                <tr><td>Writing quality <span class="muted">(24-pt)</span></td><td class="num">14.2 (2.8)</td><td class="num">18.6 (2.4)</td><td class="num">4.4 (1.6)</td><td class="num">14.5 (2.6)</td><td class="num">16.7 (2.7)</td><td class="num">2.2 (1.9)</td><td class="num">6.26</td><td class="num">&lt;.001</td><td class="num">1.25</td></tr>
+                <tr><td>Speaking fluency <span class="muted">(24-pt)</span></td><td class="num">13.8 (3.1)</td><td class="num">17.9 (2.8)</td><td class="num">4.1 (1.8)</td><td class="num">14.1 (2.9)</td><td class="num">16.2 (3.2)</td><td class="num">2.1 (2.1)</td><td class="num">5.11</td><td class="num">&lt;.001</td><td class="num">1.02</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:-.4rem">Source: <button class="cite" data-ref="tab-2-2">Table 2.2</button> · Doc p. 15 · original p. 11. Writing and speaking use 24-point analytic rubrics; the other measures use their original scales.</p>
+
+          <div class="grid grid-2" style="margin-top:1.6rem">
+            <div class="card">
+              <div class="card-kicker">Beyond the test score</div>
+              <h4>Engagement and metacognition</h4>
+              <p>Post-intervention scores were higher for skills engagement, emotional engagement, participation, and metacognitive reading-strategy awareness. The authors could not run an inferential test on <em>change</em> in engagement because variance data were unavailable, so those are post-test differences only.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">The qualitative finding</div>
+              <h4>Teachers used the reasons, not just the scores</h4>
+              <p>Teachers reported that the explanations made recommendations understandable, that multimodal analytics surfaced difficulties invisible in class, and that the dashboard saved tracking time. They also insisted that AI advice remain a guide, not a replacement for professional judgement.</p>
+            </div>
+          </div>
+
+          <div class="board" style="margin-top:1.2rem">
+            <p class="board-title" style="margin-bottom:.7rem">Four exploratory learner profiles</p>
+            <div class="grid grid-4">
+              <div class="card flat"><h4>Strategic Multimodal</h4><p>Strong across modalities; uses resources and help-seeking deliberately.</p></div>
+              <div class="card flat"><h4>Text-Oriented</h4><p>Writes better than they speak; strong reading, weaker oral production.</p></div>
+              <div class="card flat"><h4>Orally-Oriented</h4><p>Speaks more fluently than they write; the mirror image of the text-oriented profile.</p></div>
+              <div class="card flat"><h4>Developing Multimodal</h4><p>Still uneven across skills; needs support that targets the weakest modality.</p></div>
+            </div>
+            <p class="mono muted" style="margin:.8rem 0 0;font-size:.62rem">These profiles came from exploratory clustering (K-means), not from the main prediction models. They are a hypothesis for differentiation, not a validated taxonomy.</p>
+          </div>
+
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“The 12.4-point gain proves multimodal data caused the improvement.” It does not. The intervention bundled multimodal analytics, adaptive recommendations, explanations, teacher control, and professional development. The study shows the <strong>package</strong> worked; it cannot isolate the ingredient. The authors say this themselves.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="mealf-limits">
+          <p class="kicker">2.4 · The ledger</p>
+          <h3>What MEALF bought, and what it cost</h3>
+          <div class="ledger">
+            <div class="good">
+              <h4>Strengths</h4>
+              <ul>
+                <li>Strongest measured learning evidence in the document: 12.4 vs 7.1, d = 1.11.</li>
+                <li>Explainability is architectural, not bolted on: lineage, confidence, and feature attribution.</li>
+                <li>Teacher control is structural: accept, modify, or reject every recommendation.</li>
+                <li>Multimodal profiles reveal differences a single score hides (e.g. better writing than speaking).</li>
+                <li>Mixed methods connect the numbers to what students and teachers actually experienced.</li>
+              </ul>
+            </div>
+            <div class="bad">
+              <h4>Limitations</h4>
+              <ul>
+                <li>The intervention is bundled — no component-level attribution.</li>
+                <li>Partially randomised: teachers and classes were not randomised; 15 teachers is a small sample.</li>
+                <li>One country, 16 weeks; long-term retention is untested.</li>
+                <li>Infrastructure heavy: connectivity failed at two institutions, mobile was not fully optimised, eye-tracking metadata was not saved.</li>
+                <li>Cultural calibration problems (e.g. indirect speech marked unclear) and cost/privacy concerns.</li>
+                <li>Engagement change could not be tested inferentially.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout teacher">
+          <div class="tag">Teacher's take</div>
+          <p>MEALF is the architecture you choose when <strong>the explanation is part of the pedagogy</strong> and the institution can afford the instrumentation. Its deepest lesson is not “use eye trackers.” It is: <em>if a recommendation cannot be traced to evidence a teacher can inspect, the system has not finished its job.</em></p>
+        </div>
+        <div class="callout exam">
+          <div class="tag">Exam tip</div>
+          <p>If asked for MEALF's main limitation, do not say “small sample.” Say <strong>“the treatment is bundled, so the study cannot attribute the gain to multimodality, explanation, adaptation, or teacher control individually.”</strong> Then add the infrastructure and single-country constraints as secondary.</p>
+        </div>
+
+        <div class="complete-row">
+          <button class="btn small ghost" data-complete="mealf">Mark section complete</button>
+          <span class="hint">Next: ELA Tutor — the deployable one.</span>
+        </div>
+      </section>
+
+      <!-- ============ 03 · ELA TUTOR ============ -->
+      <section id="ela" class="section">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <p class="eyebrow">Study 02 · López-Goyez, González-Briones &amp; Demazeau (2026)</p>
+          <h2>ELA Tutor: put the tutor inside Moodle</h2>
+          <p class="lede">A multi-agent architecture that separates <em>deciding</em> from <em>writing</em>. A router chooses the strategy, a reinforcement-learning meta-agent learns which choice works, and an LLM produces the words. It is the most deployable system in the document — and the one with the least evidence about learning.</p>
+          <div class="sec-meta">
+            <span>Doc pp. 15–30 · 53–57</span>
+            <span>Applied Sciences 16(3), 1323</span>
+            <span>30 pages</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="v">150</span><span class="l">undergraduates · real Moodle evaluation</span></div>
+          <div class="stat"><span class="v">5</span><span class="l">architecture blocks under an ethics band</span></div>
+          <div class="stat"><span class="v">3.90</span><span class="l">highest mean · accessibility &amp; interaction</span></div>
+          <div class="stat"><span class="v">+1 / 0 / −1</span><span class="l">reward values in the RL loop</span></div>
+        </div>
+
+        <div class="sub" id="ela-method">
+          <p class="kicker">3.1 · The problem and the method</p>
+          <h3>Conventional tutors follow fixed rules. The authors wanted a tutor that could choose its approach.</h3>
+          <div class="prose">
+            <p>The problem is familiar from the other two studies: students arrive with different knowledge, needs, and behaviour, and a fixed instructional sequence cannot serve all of them. The authors' bet is that a <strong>multi-agent system</strong> can route each request to the right kind of help, and that <strong>reinforcement learning</strong> can learn the routing policy from interaction feedback. The system is deployed inside Moodle, because that is where the academic context already lives.</p>
+            <p>The methodology is <strong>applied research</strong> in four moves: design the multi-agent architecture, develop and implement it with RL, validate it with a real user study, and probe the RL mechanism with a simulated case study. The evaluation is mixed-method, but the two halves are not equally strong: the user study measures <em>perceptions</em>, and the RL study measures <em>simulated behaviour</em>. Neither measures learning.</p>
+          </div>
+
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.8rem">The three-phase user evaluation</p>
+            <div class="timeline">
+              <div class="tl-item"><span class="when">Phase 1 · familiarisation</span><h4>Meet the tutor</h4><p>Students are introduced to ELA Tutor and its interface so that the evaluation measures the system, not the novelty of a chat window.</p></div>
+              <div class="tl-item"><span class="when">Phase 2 · learning activity</span><h4>Work inside Moodle</h4><p>The activity includes theoretical lessons, practical exercises, and academic monitoring while students interact with the tutor. This is a real course context, not a lab task.</p></div>
+              <div class="tl-item"><span class="when">Phase 3 · questionnaire</span><h4>Measure perception</h4><p>A structured questionnaire with five-point Likert items and open-ended questions covers usability, satisfaction and usefulness, accessibility and interaction, plus demographics.</p></div>
+            </div>
+            <p class="mono muted" style="margin:.9rem 0 0;font-size:.62rem">Analysis: means and standard deviations; Mann–Whitney U and Kruskal–Wallis for group differences; thematic coding for open-ended answers; descriptive analysis of logs, rewards, Q-scores, and convergence.</p>
+          </div>
+
+          <div class="grid grid-3" style="margin-top:1.2rem">
+            <div class="card flat"><div class="card-kicker">Who</div><h4>150 students</h4><p>Multimedia and Audiovisual Production undergraduates, participating voluntarily after informed consent and anonymously.</p></div>
+            <div class="card flat"><div class="card-kicker">Where</div><h4>Inside Moodle</h4><p>The learning activity is embedded in the university's Moodle. The tutor reads course, activity, and progress data from it.</p></div>
+            <div class="card flat"><div class="card-kicker">What was missing</div><h4>No pre/post test</h4><p>No control group and no learning-outcome measure. Perceived usefulness is not the same as learning gain.</p></div>
+          </div>
+
+          <div class="callout teacher">
+            <div class="tag">Teacher's note</div>
+            <p>This is the cleanest example in the document of a study that is strong on <strong>engineering validation</strong> and weak on <strong>learning validation</strong>. Both are legitimate; they answer different questions. When you cite the 3.90, say “students found it accessible,” not “students learned more.”</p>
+          </div>
+        </div>
+
+        <div class="sub" id="ela-arch">
+          <p class="kicker">3.2 · The architecture</p>
+          <h3>Five blocks, one ethics band, and a router in the middle</h3>
+          <div class="prose">
+            <p>Across the top of the architecture is a continuous band of principles — educational objectives, instructional design, learning styles, privacy and security, trust and reliability, bias and fairness. They are not a component; they constrain every block below. Under the band sit five blocks: the <strong>user interface</strong>, <strong>Moodle</strong>, the <strong>middleware orchestration layer</strong>, the <strong>reinforcement-learning module</strong>, and the <strong>data/knowledge layer</strong>.</p>
+          </div>
+
+          <div class="board" data-diagram="ela" id="ela-trace">
+            <div class="board-top">
+              <span class="board-title">Interactive · click a block</span>
+              <span class="mono muted">Fig. 3.2 · Doc p. 56</span>
+            </div>
+            <div class="diagram-layout">
+              <div class="ela-board">
+                <div class="principles" aria-label="Design principles">
+                  <span>Educational objectives</span><span>Instructional design</span><span>Learning styles</span><span>Privacy &amp; security</span><span>Trust &amp; reliability</span><span>Bias &amp; fairness</span>
+                </div>
+                <div class="ela-row">
+                  <div class="ela-col">
+                    <span class="ela-col-label">Interface &amp; context</span>
+                    <button class="node" data-node="ui"><strong>Web chat UI</strong><span>student + teacher</span></button>
+                    <button class="node" data-node="moodle"><strong>Moodle LMS</strong><span>courses · activities · progress</span></button>
+                  </div>
+                  <div class="ela-col">
+                    <span class="ela-col-label">Middleware orchestration</span>
+                    <button class="node" data-node="api"><strong>Django / Node API</strong><span>auth · sessions · sync</span></button>
+                    <button class="node core" data-node="router"><strong>Intelligent Switching Router</strong><span>classify → select agents</span></button>
+                    <button class="node agents" data-node="agents">
+                      <strong>Multi-agent system + LLM</strong>
+                      <em>Pedagogical</em><em>Technical</em><em>Analysis</em><em>Empathetic</em><em>Ethical</em><em>Synthesis</em>
+                    </button>
+                  </div>
+                  <div class="ela-col">
+                    <span class="ela-col-label">Learning &amp; data</span>
+                    <button class="node" data-node="rl"><strong>Meta-Agent + RL</strong><span>policy · reward · Q-values</span></button>
+                    <button class="node" data-node="data"><strong>PostgreSQL + knowledge</strong><span>profiles · history · memory</span></button>
+                  </div>
+                </div>
+                <p class="flow-hint">Request → context → route → agents → ethics → response → reward → policy</p>
+              </div>
+              <aside class="detail" data-detail aria-live="polite"></aside>
+            </div>
+            <div class="trace">
+              <div class="trace-row">
+                <button class="btn small ghost" data-trace-prev disabled>Back</button>
+                <button class="btn small accent" data-trace-next>Trace a message</button>
+                <div class="trace-dots" data-trace-dots aria-hidden="true"></div>
+              </div>
+              <p class="trace-text" data-trace-text aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-top:1.2rem">
+            <div class="card flat"><div class="card-kicker">Design choice</div><h4>Deciding ≠ writing</h4><p>The LLM generates language; the router and meta-agent choose the strategy. A teacher can trace why a strategy was used, separately from how the sentence was phrased.</p></div>
+            <div class="card flat"><div class="card-kicker">Design choice</div><h4>Confidence gating</h4><p>The learned policy is applied only when there is enough evidence. Otherwise the system uses deterministic heuristics or constrained LLM inference — safe behaviour for a real classroom.</p></div>
+            <div class="card flat"><div class="card-kicker">Design choice</div><h4>Containers everywhere</h4><p>Each service runs in Docker. A component can be replaced without stopping the system, and the same instance can serve another Moodle site.</p></div>
+          </div>
+
+          <div class="callout remember">
+            <div class="tag">Remember this</div>
+            <p>The architecture's central claim is not “we used GPT-4.1.” It is <strong>“we separated the decision layer from the generation layer, and logged the decision.”</strong> That is what the authors mean by transparency.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="ela-agents">
+          <p class="kicker">3.3 · The cast</p>
+          <h3>Who does what inside the multi-agent system</h3>
+          <div class="prose">
+            <p>Think of the agents as a teaching team with a dispatcher. The dispatcher reads the request and the student's state, then calls the specialists who are actually needed. Not every message activates every agent — that is the point of routing.</p>
+          </div>
+          <div class="grid grid-3">
+            <div class="card"><div class="card-kicker">Intake</div><h4>Reception &amp; Preprocessing</h4><p>Identifies the request, pulls the relevant academic information from Moodle, and works out the intended purpose.</p></div>
+            <div class="card"><div class="card-kicker">Decision</div><h4>Intelligent Switching Router</h4><p>Reads request type, learner context, and history. Chooses which agents to activate and which strategy to use.</p></div>
+            <div class="card"><div class="card-kicker">Teaching</div><h4>Pedagogical Agent</h4><p>Produces theoretical explanations aimed at the course's learning objectives.</p></div>
+            <div class="card"><div class="card-kicker">Teaching</div><h4>Practical / Technical Agent</h4><p>Produces code, exercises, simulations, and concrete examples.</p></div>
+            <div class="card"><div class="card-kicker">Assessment</div><h4>Analysis Agent</h4><p>Reads performance, analyses success rates and behaviour patterns, and produces formative feedback.</p></div>
+            <div class="card"><div class="card-kicker">Tone</div><h4>Adaptive Empathetic Agent</h4><p>Adjusts wording and detail to the student's inferred emotional state and profile.</p></div>
+            <div class="card"><div class="card-kicker">Guardrail</div><h4>Ethical-Pedagogical Filter</h4><p>Checks academic neutrality, credibility, information security, and pedagogical fit before a reply is delivered.</p></div>
+            <div class="card"><div class="card-kicker">Assembly</div><h4>Synthesis &amp; Validation</h4><p>Combines the activated agents' outputs, adapts the response, and logs the interaction.</p></div>
+            <div class="card"><div class="card-kicker">Context</div><h4>Moodle Assistant</h4><p>Turns course data into plain-language information about available tasks and content.</p></div>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:.9rem">Also in the pipeline: an <strong>AI Translator Agent</strong> (detects and normalises English/Spanish) and an <strong>AI Prompt &amp; Receiving Agent</strong> (classifies type, topic, urgency, and complexity). <button class="cite" data-ref="doc-ela-arch">Doc p. 53</button></p>
+        </div>
+
+        <div class="sub" id="ela-rl">
+          <p class="kicker">3.4 · The learning loop</p>
+          <h3>What the Meta-Agent actually learns</h3>
+          <div class="prose">
+            <p>The Meta-Agent is a strategy selector, not a lecturer. Its state is the student's estimated knowledge level combined with inferred sentiment; its actions are the tutoring strategies available to the specialised agents; its reward is the feedback that follows an interaction. It updates a Q-table by incremental averaging and stores the result in PostgreSQL. When the policy is not yet trustworthy, the router does not gamble on a student — it falls back to heuristics.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Table 2.7 · Simulated scenarios and RL decision outcomes</caption>
+              <thead><tr><th>#</th><th>Interaction type</th><th>Detected intent</th><th>Selected agent</th><th>Decision basis</th><th>R</th><th>Q after</th><th>Observed behaviour</th></tr></thead>
+              <tbody>
+                <tr><td class="num">1</td><td>Social / feedback</td><td>Social feedback</td><td>Adaptive Agent</td><td>Rule-based (social protocol)</td><td class="num win">+1.0</td><td class="num">1.00</td><td>Positive reinforcement of adaptive communication.</td></tr>
+                <tr><td class="num">1</td><td>Administrative</td><td>Administrative</td><td>Moodle Queries</td><td>Rule-based (Moodle API)</td><td class="num win">+1.0</td><td class="num">1.00</td><td>Correct routing to LMS integration.</td></tr>
+                <tr><td class="num">1</td><td>Conceptual</td><td>Conceptual</td><td>Pedagogical Agent</td><td>Heuristic-based</td><td class="num" style="color:var(--bad)">−1.0</td><td class="num">−1.00</td><td>Theoretical response penalised in a practical context.</td></tr>
+                <tr><td class="num">1</td><td>Procedural</td><td>Procedural</td><td>Technical Content</td><td>Heuristic-based</td><td class="num win">+1.0</td><td class="num">1.00</td><td>Correct activation of technical guidance.</td></tr>
+                <tr><td class="num">2</td><td>Technical</td><td>Pure technical</td><td>Technical Content</td><td>RL policy preferred</td><td class="num win">+1.0</td><td class="num">1.00</td><td>Policy reused successfully in a similar state.</td></tr>
+                <tr><td class="num">2</td><td>Administrative</td><td>Administrative</td><td>Moodle Queries</td><td>RL policy preferred</td><td class="num win">+1.0</td><td class="num">1.00</td><td>Stable convergence in administrative routing.</td></tr>
+                <tr><td class="num">3</td><td>Mixed / ambiguous</td><td>Negative feedback</td><td>Adaptive Agent</td><td>Fallback + RL update</td><td class="num" style="color:var(--bad)">−1.0</td><td class="num">0.33</td><td>Policy adjusted after negative signal.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:-.4rem">Source: <button class="cite" data-ref="tab-2-7">Table 2.7</button> · Doc p. 33 · original p. 25. The document's prose says the conceptual case produced “a Q-score of 1.00”; the table reports −1.00. The table is used here, and the inconsistency is worth knowing.</p>
+
+          <div class="grid grid-2" style="margin-top:1.4rem">
+            <div class="card">
+              <div class="card-kicker">Convergence, as reported</div>
+              <h4>Different intents, different speeds</h4>
+              <p>Procedural queries reached a final Q of 0.95 after 20 iterations (consistently choosing the Technical Agent). Administrative queries reached 1.00 after 15 iterations. Concept-only queries reached 0.40 after 10 iterations — the document describes this as consistently moving to a strategy that produced the wrong answer.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Robustness, as reported</div>
+              <h4>Noise did not break it</h4>
+              <p>Additional simulations with noisy reward signals, longer runs, and different initial conditions reportedly stayed stable. A confidence threshold allowed safe deterministic behaviour until enough evidence existed to explore.</p>
+            </div>
+          </div>
+
+          <div class="callout teacher">
+            <div class="tag">Teacher's note</div>
+            <p>The RL is deliberately small: 3 knowledge levels × 3 sentiment levels = 9 states, a handful of strategies, three reward values. That is not a weakness in itself — it is what makes the mechanism inspectable. The weakness is that it was only tested in simulation. A 9-state table is easy to understand; a real classroom is not 9 states.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="ela-results">
+          <p class="kicker">3.5 · What happened</p>
+          <h3>Students liked it. That is not the same as learning.</h3>
+          <div class="prose">
+            <p>All three evaluation dimensions scored above the midpoint of the five-point scale. Accessibility and interaction was highest at <strong>3.90</strong>, followed by satisfaction and usefulness at <strong>3.82</strong> and usability at <strong>3.77</strong>. Item-level results were consistent: the clearest usability item scored 4.03, and the accessibility items scored 3.89 and 3.91. A negatively worded usability item scored 3.30 before reversal.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Table 2.5 · Descriptive statistics of ELA Tutor dimensions</caption>
+              <thead><tr><th>Dimension</th><th>Mean</th><th>SD</th><th>Reading</th></tr></thead>
+              <tbody>
+                <tr><td>Usability</td><td class="num">3.77</td><td class="num">1.21</td><td>Above the midpoint; the interface was seen as easy to use.</td></tr>
+                <tr><td>Satisfaction &amp; usefulness</td><td class="num">3.82</td><td class="num">1.02</td><td>Generally acceptable as learning support.</td></tr>
+                <tr><td>Accessibility &amp; interaction</td><td class="num win">3.90</td><td class="num">1.15</td><td>Highest dimension; response speed and access were seen as adequate.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:-.4rem">Source: <button class="cite" data-ref="tab-2-5">Table 2.5</button> · Doc p. 29 · original p. 21.</p>
+
+          <div class="grid grid-2" style="margin-top:1.4rem">
+            <div class="card">
+              <div class="card-kicker">What students praised</div>
+              <h4>The good list</h4>
+              <p>Fast responses, clear answers, help with homework, a list of school assignments, access to course information, and a simple interface. The chat metaphor inside Moodle felt natural.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">What students asked for</div>
+              <h4>The improvement list</h4>
+              <p>More accurate and varied answers, fewer repetitions, more elaborate explanations, step-by-step detail, better graphic design, file and image uploads, and a mobile app.</p>
+            </div>
+          </div>
+
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“The ELA Tutor improved learning because 150 students rated it 3.90.” No. The study measured <strong>perception</strong>. There was no pre-test, no post-test, and no control group. The paper's own conclusion is that a longitudinal real-world evaluation is needed.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="ela-limits">
+          <p class="kicker">3.6 · The ledger</p>
+          <h3>What ELA Tutor bought, and what it cost</h3>
+          <div class="ledger">
+            <div class="good">
+              <h4>Strengths</h4>
+              <ul>
+                <li>Most deployable architecture: Docker, microservices, n8n, and a clean Moodle integration.</li>
+                <li>Tested with 150 real Moodle students, not only in a lab.</li>
+                <li>Separation of decision-making from language generation improves traceability.</li>
+                <li>Confidence-gated hybrid policy avoids random exploration with students.</li>
+                <li>Modularity allows components to be replaced without downtime.</li>
+                <li>Ethical filter and IEEE-aligned design principles are built into the pipeline.</li>
+              </ul>
+            </div>
+            <div class="bad">
+              <h4>Limitations</h4>
+              <ul>
+                <li>The RL novelty was evaluated only in simulation, with a small state/action space.</li>
+                <li>Rewards rely on keywords such as “thank you” or “I don't understand” — vulnerable to sarcasm and politeness.</li>
+                <li>No learning outcome, no pre/post test, no control group.</li>
+                <li>External commercial LLM raises cost, latency, and privacy questions the paper does not resolve.</li>
+                <li>Teacher supervision is indirect; a teacher interface is future work.</li>
+                <li>Students found some answers redundant or vague; the interface was plain.</li>
+                <li>Group comparisons rest on uneven sizes (e.g. n = 2 uninformed users).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout teacher">
+          <div class="tag">Teacher's take</div>
+          <p>ELA Tutor is the architecture you choose when <strong>the institution already runs Moodle and needs something deployable now</strong>. Its reusable ideas are the separation of deciding from writing and the confidence gate. Its unanswered question is the one that matters most: does it teach?</p>
+        </div>
+        <div class="callout exam">
+          <div class="tag">Exam tip</div>
+          <p>If asked “which system is best?”, resist ranking. Say: <strong>“ELA Tutor is the most deployable and the most accepted by students, but its learning effect is unmeasured; MEALF has the strongest learning evidence but the heaviest infrastructure; the fuzzy ITS has the cleanest efficiency evidence but the narrowest scope.”</strong></p>
+        </div>
+
+        <div class="complete-row">
+          <button class="btn small ghost" data-complete="ela">Mark section complete</button>
+          <span class="hint">Next: the compact one — fuzzy logic and 31 chapters.</span>
+        </div>
+      </section>
+
+      <!-- ============ 04 · FUZZY ITS ============ -->
+      <section id="fuzzy" class="section">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <p class="eyebrow">Study 03 · Chrysafiadi, Virvou, Tsihrintzis &amp; Hatzilygeroudis (2023)</p>
+          <h2>Fuzzy ITS: teach the next right thing</h2>
+          <p class="lede">Six components, four fuzzy sets, 31 programming chapters, and almost no infrastructure. It is the smallest architecture in the document — and the one with the cleanest controlled comparison, because the control group used the same software with the fuzzy mechanism switched off.</p>
+          <div class="sec-meta">
+            <span>Doc pp. 31–47 · 58–62</span>
+            <span>Education and Information Technologies 28(6)</span>
+            <span>31 pages</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="v">140</span><span class="l">students · 70 fuzzy / 70 control</span></div>
+          <div class="stat"><span class="v">6</span><span class="l">weeks · University of Piraeus</span></div>
+          <div class="stat"><span class="v">31</span><span class="l">programming chapters · dependency network</span></div>
+          <div class="stat"><span class="v">14.29%</span><span class="l">dropout vs 32.86% in the control</span></div>
+        </div>
+
+        <div class="sub" id="fuzzy-method">
+          <p class="kicker">4.1 · The problem and the method</p>
+          <h3>Same lesson, different starting points. The system decides what to skip.</h3>
+          <div class="prose">
+            <p>Programming students differ in prior knowledge, pace, and the concepts they misunderstand. A single lesson sequence wastes the strong student's time and loses the struggling one. The fuzzy ITS tries to solve that with a knowledge model fine-grained enough to say “this learner is partly there” and a sequencer that chooses what to learn, review, or skip.</p>
+            <p>The evaluation is a <strong>quantitative experimental comparison</strong> of two groups of 70 students over six weeks. Group A used the fuzzy-based ITS; Group B used the same system without the fuzzy mechanism. That matched control is the study's great strength: it isolates the fuzzy component better than either of the other two studies isolates its treatment.</p>
+          </div>
+
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.8rem">Six evaluation criteria, from two frameworks</p>
+            <div class="grid grid-3">
+              <div class="card flat"><div class="card-kicker">CIAO! framework</div><h4>Context</h4><p>Are the purpose, content, and learning environment appropriate for programming instruction?</p></div>
+              <div class="card flat"><div class="card-kicker">CIAO! framework</div><h4>Effectiveness</h4><p>Did the learners actually learn more? Measured with a programming knowledge test.</p></div>
+              <div class="card flat"><div class="card-kicker">CIAO! framework</div><h4>Efficiency</h4><p>How many interactions were needed to finish a chapter and reach the target knowledge level?</p></div>
+              <div class="card flat"><div class="card-kicker">Lynch &amp; Ghergulescu</div><h4>Accuracy</h4><p>Did the system correctly identify knowledge, gaps, misconceptions, and needs?</p></div>
+              <div class="card flat"><div class="card-kicker">Lynch &amp; Ghergulescu</div><h4>Usability &amp; satisfaction</h4><p>Interface, navigation, material, feedback, frustration, willingness to reuse and recommend.</p></div>
+              <div class="card flat"><div class="card-kicker">Lynch &amp; Ghergulescu</div><h4>Engagement &amp; motivation</h4><p>Interest, disposition to use the system, motivation to learn, and dropout.</p></div>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-top:1.2rem">
+            <div class="card flat"><div class="card-kicker">Who</div><h4>140 Informatics students</h4><p>University of Piraeus, Greece. Two groups of 70. Both used their system as an extra exercise environment for a programming course.</p></div>
+            <div class="card flat"><div class="card-kicker">How long</div><h4>Six weeks</h4><p>Demonstration and user guides at the start; instructors available for problems; questionnaires, a knowledge test, and system logs at the end.</p></div>
+            <div class="card flat"><div class="card-kicker">What was measured</div><h4>Six criteria</h4><p>Context, effectiveness, efficiency, accuracy, usability/satisfaction, engagement/motivation — plus dropout and interaction counts by academic background.</p></div>
+          </div>
+
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“The fuzzy ITS is better because it had a control group.” It had a <em>matched</em> control, which is excellent for isolating the fuzzy component — but the study still has weaknesses: no pre-test, group assignment is not reported, and t-tests are used on Likert and binary data. A clean control does not fix every design issue.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="fuzzy-arch">
+          <p class="kicker">4.2 · The architecture</p>
+          <h3>Six components and a dependency network</h3>
+          <div class="prose">
+            <p>The system is a web-based learning environment built around a fuzzy rule-based process. The <strong>student model</strong> stores the learner's history and the estimated knowledge of each concept. The <strong>knowledge domain</strong> stores the 31 chapters and the dependencies between concepts. The <strong>rules</strong> are the expert-written fuzzy rule base. The <strong>fuzzy inference system</strong> combines all of this to estimate total knowledge. The <strong>lessons' sequence definer</strong> chooses what comes next. The <strong>user interface</strong> presents the material, the tests, the knowledge icons, and the revision list.</p>
+          </div>
+
+          <div class="board" data-diagram="fuzzy" id="fuzzy-trace">
+            <div class="board-top">
+              <span class="board-title">Interactive · click a component</span>
+              <span class="mono muted">Fig. 3.3 · Doc p. 62</span>
+            </div>
+            <div class="diagram-layout">
+              <div class="hub">
+                <button class="node h-slot top" data-node="rules"><strong>Rules</strong><span>expert if–then base</span></button>
+                <button class="node h-slot left" data-node="student"><strong>Student model</strong><span>history + knowledge</span></button>
+                <button class="center" data-node="fis"><strong>Fuzzy inference system</strong><span>combine score · profile · dependencies · rules</span></button>
+                <button class="node h-slot right" data-node="domain"><strong>Knowledge domain</strong><span>31 chapters + dependencies</span></button>
+                <button class="node h-slot bottom" data-node="sequencer"><strong>Lessons' sequence definer</strong><span>learn · review · skip</span></button>
+                <button class="node h-slot far-left" data-node="ui"><strong>User interface</strong><span>material · tests · icons</span></button>
+                <span class="flow-hint h-slot far-right">One test updates related concepts</span>
+              </div>
+              <aside class="detail" data-detail aria-live="polite"></aside>
+            </div>
+            <div class="trace">
+              <div class="trace-row">
+                <button class="btn small ghost" data-trace-prev disabled>Back</button>
+                <button class="btn small accent" data-trace-next>Trace the learner</button>
+                <div class="trace-dots" data-trace-dots aria-hidden="true"></div>
+              </div>
+              <p class="trace-text" data-trace-text aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="callout remember">
+            <div class="tag">Remember this</div>
+            <p>The dependency network is the quiet hero. Without it, a test on loops would only update the estimate for loops. With it, the system can lower confidence in arrays and raise a prerequisite revision — which is exactly what the efficiency results show.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="fuzzy-steps">
+          <p class="kicker">4.3 · The mechanism</p>
+          <h3>Four steps from a score to a lesson</h3>
+          <div class="prose">
+            <p>This is the part to be able to explain on a whiteboard. The system never asks “did the student pass?” It asks “how much of this concept does the student know, and what does that imply for the concepts around it?”</p>
+          </div>
+          <div class="grid grid-4">
+            <div class="card"><div class="card-kicker">Step 1</div><h4>Fuzzify</h4><p>A score of 73/100 becomes about 0.4 <em>Insufficiently Known</em> and 0.6 <em>Known</em>. Partial membership, not a pass/fail.</p></div>
+            <div class="card"><div class="card-kicker">Step 2</div><h4>Infer</h4><p>The fuzzy rules combine the membership values with the learner's profile and the concept dependencies.</p></div>
+            <div class="card"><div class="card-kicker">Step 3</div><h4>Update</h4><p>The new estimate is written to the student model. Related concepts are revised too — a weak prerequisite lowers dependent topics.</p></div>
+            <div class="card"><div class="card-kicker">Step 4</div><h4>Sequence</h4><p>The sequence definer chooses: a new concept, a prerequisite review, or a skip over material already mastered.</p></div>
+          </div>
+          <p class="small muted" style="margin-top:1rem">Want to feel the first step? <a class="link" href="#fuzzy-demo">Drag the membership slider in the primer</a> and watch 73 split into 0.4 and 0.6.</p>
+          <div class="callout exam">
+            <div class="tag">Exam tip</div>
+            <p>If you are asked to explain fuzzy logic, use the 73 example and then say the consequence: <strong>because the learner is 0.4 “insufficiently known,” the system can recommend a review without treating them as a beginner.</strong> That is the pedagogical payoff of partial membership.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="fuzzy-results">
+          <p class="kicker">4.4 · What happened</p>
+          <h3>Better scores, fewer interactions, less dropout</h3>
+          <div class="prose">
+            <p>The fuzzy group outperformed the control on the programming knowledge test, needed fewer interactions to finish a chapter and to reach the target knowledge level, rated the system's accuracy higher on all ten items, and dropped out less than half as often. The context and most usability items were similar — the fuzzy mechanism did not make the system more likeable in general, but it made it more efficient and more accurate.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card"><div class="card-kicker">Effectiveness</div><h4>8.31 vs 7.15</h4><p>Programming knowledge test. t = 4.327, df = 138, two-tailed p = 2.89 × 10⁻⁵. <button class="cite" data-ref="tab-2-9">Table 2.9</button></p></div>
+            <div class="card"><div class="card-kicker">Efficiency</div><h4>3.13 vs 4.57</h4><p>Interactions per chapter. To reach the target knowledge level: 66.17 vs 75.90, p = .0376. <button class="cite" data-ref="tab-2-10">Table 2.10</button></p></div>
+            <div class="card"><div class="card-kicker">Retention</div><h4>14.29% vs 32.86%</h4><p>Dropout. p = .0094. The fuzzy group stayed engaged longer. <button class="cite" data-ref="tab-2-21">Table 2.21</button></p></div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:1.4rem">
+            <table class="data">
+              <caption>The rest of the evidence, criterion by criterion</caption>
+              <thead><tr><th>Criterion</th><th>Result</th><th>What it means</th></tr></thead>
+              <tbody>
+                <tr><td>Context</td><td>Similar means, e.g. 4.37 vs 4.27 for clarity of purpose</td><td>The fuzzy mechanism did not change how appropriate the course felt; it changed the instructional path.</td></tr>
+                <tr><td>Accuracy</td><td>Group A 4.26–4.37 vs Group B 3.44–3.56 on all 10 items; all p &lt; .05</td><td>Students felt the system understood their knowledge, gaps, and needs more accurately.</td></tr>
+                <tr><td>Usability &amp; satisfaction</td><td>Mostly similar; 4 items significant: frustration (p = .00011), feedback satisfaction (p = .0000033), reuse (p = .034), recommend (p = .047)</td><td>The fuzzy group was less frustrated and more willing to reuse and recommend, but not uniformly happier.</td></tr>
+                <tr><td>Engagement &amp; motivation</td><td>Mostly similar; 2 items significant: use in a second domain (p = .0083), “waste of time” (p = .0026)</td><td>Modest motivational advantage, consistent with the lower dropout.</td></tr>
+                <tr><td>By academic background</td><td>Computer: 48.92 vs 61.50 interactions; hard science: 62.85 vs 73.48; soft science: 86.74 vs 92.72</td><td>The fuzzy group needed fewer interactions in every background group, though soft-science students needed the most overall.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:-.4rem">Sources: <button class="cite" data-ref="doc-fuzzy-results">Doc pp. 38–47</button> · original Tables 9–21.</p>
+
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“The fuzzy system improved engagement.” The engagement questionnaire was mostly <em>not</em> significantly different. What improved was dropout and two specific items. Say <strong>“retention improved and the system was rated more accurate,”</strong> not “students were more engaged overall.”</p>
+          </div>
+        </div>
+
+        <div class="sub" id="fuzzy-limits">
+          <p class="kicker">4.5 · The ledger</p>
+          <h3>What the fuzzy ITS bought, and what it cost</h3>
+          <div class="ledger">
+            <div class="good">
+              <h4>Strengths</h4>
+              <ul>
+                <li>Clean matched control: the same system with the fuzzy mechanism off.</li>
+                <li>Measured learning gain, efficiency gain, accuracy gain, and lower dropout.</li>
+                <li>Lightest architecture: a student model, a rule base, and a sequencer; hardware-independent.</li>
+                <li>Transparent rules and inspectable partial knowledge.</li>
+                <li>Dependency-aware updates: one test can revise related concepts.</li>
+                <li>Cheap to run and easy to understand — a good fit for constrained settings.</li>
+              </ul>
+            </div>
+            <div class="bad">
+              <h4>Limitations</h4>
+              <ul>
+                <li>Rules and membership functions are fixed by experts; the system does not learn from interaction.</li>
+                <li>Only one input — the test score — so no behaviour, emotion, or language data.</li>
+                <li>One domain, one university, one course, six weeks.</li>
+                <li>No teacher role and no explanation interface.</li>
+                <li>No pre-test; group assignment is not reported; initial differences appear in Table 8.</li>
+                <li>t-tests on Likert and binary dropout data are questionable.</li>
+                <li>Implementation details (language, database, hardware) are not reported.</li>
+                <li>More prerequisite revisions may be efficient but can add workload.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout teacher">
+          <div class="tag">Teacher's take</div>
+          <p>The fuzzy ITS is the architecture you choose when <strong>the domain is well structured, the budget is small, and the priority is reliable sequencing</strong>. Its lesson is not “fuzzy logic is best.” It is: <em>a small, transparent model that knows the dependencies can beat a bigger model that does not.</em></p>
+        </div>
+        <div class="callout exam">
+          <div class="tag">Exam tip</div>
+          <p>If asked for the fuzzy ITS's biggest limitation, say <strong>“adaptation is pre-specified: the rules are fixed by experts and the system takes only one input, so it cannot learn from interaction or use behavioural evidence.”</strong> Then mention the single domain and short duration.</p>
+        </div>
+
+        <div class="complete-row">
+          <button class="btn small ghost" data-complete="fuzzy">Mark section complete</button>
+          <span class="hint">Next: put all three side by side.</span>
+        </div>
+      </section>
+
+      <!-- ============ 05 · COMPARISON LAB ============ -->
+      <section id="compare" class="section">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <p class="eyebrow">Chapter IV · Comparative Analysis</p>
+          <h2>Comparison Lab: three answers, one design space</h2>
+          <p class="lede">Put the three architectures on the same table and the real argument appears. They share a five-part skeleton; they differ in where the intelligence sits, what evidence feeds it, and how much a human can see. This chapter is the one examiners probe hardest — because it is where you show you can compare, not just describe.</p>
+          <div class="sec-meta">
+            <span>Doc pp. 63–87</span>
+            <span>Tables 4.1–4.4</span>
+            <span>No overall winner</span>
+          </div>
+        </div>
+
+        <div class="sub" id="compare-skeleton">
+          <p class="kicker">5.1 · The common skeleton</p>
+          <h3>Five parts every adaptive tutor needs</h3>
+          <div class="prose">
+            <p>Chapter IV's first move is to show that the three systems are not three unrelated inventions. Each has a <strong>learner model</strong> (what the system believes about the student), a <strong>data store</strong> (where that belief and the learning material live), a <strong>decision component</strong> (what to do next), an <strong>interface</strong> (how the decision reaches a person), and a <strong>feedback path</strong> (how the result changes the next decision). Remove any one and the system stops being adaptive.</p>
+            <p>The comparison is therefore not “which one has AI.” It is: <em>which evidence enters the model, which kind of intelligence makes the decision, and who can inspect or override it?</em></p>
+          </div>
+
+          <div class="board">
+            <div class="chain">
+              <div class="step"><span class="s-n">01 · model</span><strong>Learner model</strong><span>knowledge, gaps, affect, history</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">02 · store</span><strong>Data &amp; domain</strong><span>profiles, content, dependencies</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">03 · decide</span><strong>Decision layer</strong><span>rules, ML, RL, or an LLM router</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">04 · deliver</span><strong>Interface</strong><span>activity, explanation, tone</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">05 · learn</span><strong>Feedback</strong><span>reward, override, next test</span></div>
+            </div>
+            <p class="mono muted" style="margin:.9rem 0 0;font-size:.62rem">The skeleton is shared. The differences are in the arrows: what is captured, who decides, and whether the loop actually updates anything.</p>
+          </div>
+
+          <div class="callout remember">
+            <div class="tag">Remember this</div>
+            <p>When you are asked to compare, start with the skeleton, then answer three questions in order: <strong>evidence → intelligence → human role.</strong> That structure alone will carry a ten-minute defense answer.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="compare-structure">
+          <p class="kicker">5.2 · The head-to-head</p>
+          <h3>Ten rows that contain the whole comparison</h3>
+          <div class="prose">
+            <p>This matrix condenses Tables 4.1–4.4. Use the focus buttons to isolate one system and read its column top to bottom — that is the fastest way to see its design philosophy as a coherent whole rather than a list of features.</p>
+          </div>
+
+          <div class="matrix-tools" role="group" aria-label="Focus a system in the comparison matrix">
+            <span class="mono muted" style="font-size:.6rem;letter-spacing:.08em">FOCUS</span>
+            <button class="btn small ghost" data-focus="all" aria-pressed="true">All three</button>
+            <button class="btn small ghost" data-focus="mealf" aria-pressed="false">MEALF</button>
+            <button class="btn small ghost" data-focus="ela" aria-pressed="false">ELA Tutor</button>
+            <button class="btn small ghost" data-focus="fuzzy" aria-pressed="false">Fuzzy ITS</button>
+          </div>
+
+          <div class="matrix-wrap">
+            <div class="matrix">
+              <div class="m-head">Aspect</div>
+              <div class="m-head">MEALF</div>
+              <div class="m-head">ELA Tutor</div>
+              <div class="m-head">Fuzzy ITS</div>
+
+              <div class="m-aspect">Overall structure</div>
+              <div class="m-cell" data-sys="mealf">Five-layer modular pipeline: collection → explainable processing → recommendation → interface → feedback.</div>
+              <div class="m-cell" data-sys="ela">Five blocks of microservices under an ethics band: UI, Moodle, middleware orchestration, RL meta-agent, data layer.</div>
+              <div class="m-cell" data-sys="fuzzy">Six-component rule-based loop: interface, student model, inference, rules, domain, sequencer.</div>
+
+              <div class="m-aspect">Primary evidence</div>
+              <div class="m-cell" data-sys="mealf"><strong>Multimodal</strong> — text, speech, eye tracking, behaviour logs.</div>
+              <div class="m-cell" data-sys="ela"><strong>Interaction</strong> — chat messages, Moodle context, explicit and implicit feedback.</div>
+              <div class="m-cell" data-sys="fuzzy"><strong>One signal</strong> — the concept test score.</div>
+
+              <div class="m-aspect">Learner model</div>
+              <div class="m-cell" data-sys="mealf">Multimodal profile with ML-estimated proficiency, skill gaps, and learner archetypes.</div>
+              <div class="m-cell" data-sys="ela">Knowledge level × inferred sentiment, plus interaction history and academic context.</div>
+              <div class="m-cell" data-sys="fuzzy">Four membership values per concept, plus a dependency network across 31 chapters.</div>
+
+              <div class="m-aspect">Decision engine</div>
+              <div class="m-cell" data-sys="mealf">Random Forest prediction + Decision Tree rationale + recommendation logic.</div>
+              <div class="m-cell" data-sys="ela">Switching router + tabular Q-learning policy + heuristics + LLM agents.</div>
+              <div class="m-cell" data-sys="fuzzy">Fuzzy inference system over an expert-written rule base.</div>
+
+              <div class="m-aspect">What adapts</div>
+              <div class="m-cell" data-sys="mealf">Activities, resources, classroom advice, peer pairing — each with a stated reason.</div>
+              <div class="m-cell" data-sys="ela">Which tutoring strategy and which agents respond; tone and detail.</div>
+              <div class="m-cell" data-sys="fuzzy">The lesson sequence: learn, review a prerequisite, or skip.</div>
+
+              <div class="m-aspect">Human role</div>
+              <div class="m-cell" data-sys="mealf"><strong>Structural:</strong> teacher accepts, modifies, or rejects every recommendation.</div>
+              <div class="m-cell" data-sys="ela"><strong>Indirect:</strong> ethical filter in the pipeline; teacher dashboard is future work.</div>
+              <div class="m-cell" data-sys="fuzzy"><strong>None:</strong> no teacher role and no explanation interface.</div>
+
+              <div class="m-aspect">Transparency</div>
+              <div class="m-cell" data-sys="mealf">LIME/SHAP attributions, confidence, evidence lineage, role-specific explanations.</div>
+              <div class="m-cell" data-sys="ela">Decision separated from generation, logged interactions, inspectable Q-table.</div>
+              <div class="m-cell" data-sys="fuzzy">Readable rules and inspectable membership values — but no UI to show them.</div>
+
+              <div class="m-aspect">Deployment</div>
+              <div class="m-cell" data-sys="mealf">Own LMS + sensors + ML stack; connectivity and training are real burdens.</div>
+              <div class="m-cell" data-sys="ela">Docker + n8n + PostgreSQL inside an existing Moodle; most deployable.</div>
+              <div class="m-cell" data-sys="fuzzy">Standalone web application; lightest infrastructure.</div>
+
+              <div class="m-aspect">Main cost</div>
+              <div class="m-cell" data-sys="mealf">Hardware, integration, privacy, teacher training, cultural calibration.</div>
+              <div class="m-cell" data-sys="ela">Commercial LLM cost, latency, privacy, dependence on an external model.</div>
+              <div class="m-cell" data-sys="fuzzy">Fixed rules, one input, one domain — no learning from interaction.</div>
+
+              <div class="m-aspect">Strongest evidence</div>
+              <div class="m-cell" data-sys="mealf"><strong>Learning gain</strong> — 12.4 vs 7.1, d = 1.11, with transparency.</div>
+              <div class="m-cell" data-sys="ela"><strong>Acceptance</strong> — 3.77–3.90 across 150 students; simulated RL convergence.</div>
+              <div class="m-cell" data-sys="fuzzy"><strong>Efficiency &amp; retention</strong> — 8.31 vs 7.15; 3.13 vs 4.57 interactions; 14.29% vs 32.86% dropout.</div>
+            </div>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:.5rem">Sources: <button class="cite" data-ref="tab-4-1">Table 4.1</button> <button class="cite" data-ref="tab-4-2">Table 4.2</button> <button class="cite" data-ref="tab-4-3">Table 4.3</button> <button class="cite" data-ref="tab-4-4">Table 4.4</button> · Doc pp. 67–78.</p>
+
+          <div class="callout exam">
+            <div class="tag">Exam tip</div>
+            <p>Do not read the matrix left to right as “worst to best.” Read each column top to bottom as a <strong>design philosophy</strong>. MEALF is evidence-first; ELA is deployment-first; the fuzzy ITS is efficiency-first. Each philosophy explains both the strengths and the limitations in the same column.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="compare-flow">
+          <p class="kicker">5.3 · The shape of the data</p>
+          <h3>Pipeline, request–response, and teach–test–update</h3>
+          <div class="prose">
+            <p>Table 4.3 compares communication and data flow. The three systems do not just use different technologies; their flows have different <em>shapes</em>, and the shape explains the latency, the failure modes, and the kind of evidence each one produces.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-kicker">MEALF · pipeline</div>
+              <h4>Evidence moves forward in layers</h4>
+              <ol class="small" style="padding-left:1.1rem;line-height:1.6;color:var(--ink-2)">
+                <li>Capture text, speech, gaze, behaviour.</li>
+                <li>Extract and normalise indicators.</li>
+                <li>Fuse into a learner representation.</li>
+                <li>Predict proficiency and gaps.</li>
+                <li>Attribute the prediction (LIME/SHAP).</li>
+                <li>Generate recommendations with reasons.</li>
+                <li>Render by role; teacher decides.</li>
+                <li>Feed the decision back into the models.</li>
+              </ol>
+              <p class="mono muted" style="font-size:.6rem;margin-top:.6rem">Batch-friendly; heavy at the edges; the human decision is an explicit stage.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">ELA · request–response</div>
+              <h4>A message becomes a routed answer</h4>
+              <ol class="small" style="padding-left:1.1rem;line-height:1.6;color:var(--ink-2)">
+                <li>Student sends a message.</li>
+                <li>Webhook → API authenticates.</li>
+                <li>Moodle context is pulled.</li>
+                <li>Translate and classify the request.</li>
+                <li>Router selects strategy and agents.</li>
+                <li>Agents generate; ethics checks.</li>
+                <li>Synthesis returns one answer.</li>
+                <li>Feedback becomes a reward.</li>
+                <li>Q-value updates; policy persists.</li>
+              </ol>
+              <p class="mono muted" style="font-size:.6rem;margin-top:.6rem">Real-time; many hops; the loop closes only if feedback arrives.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Fuzzy · teach–test–update</div>
+              <h4>One test revises the knowledge map</h4>
+              <ol class="small" style="padding-left:1.1rem;line-height:1.6;color:var(--ink-2)">
+                <li>Learner studies a chapter.</li>
+                <li>Takes a concept test.</li>
+                <li>Score is fuzzified into four sets.</li>
+                <li>Inference applies rules and dependencies.</li>
+                <li>Student model is updated.</li>
+                <li>Related concepts are revised.</li>
+                <li>Sequencer picks learn / review / skip.</li>
+                <li>Next chapter begins.</li>
+              </ol>
+              <p class="mono muted" style="font-size:.6rem;margin-top:.6rem">Tight loop; few components; the dependency network does the heavy lifting.</p>
+            </div>
+          </div>
+
+          <div class="callout teacher">
+            <div class="tag">Teacher's note</div>
+            <p>Flow shape predicts where a system breaks. MEALF breaks at capture and connectivity. ELA breaks at the external API or the orchestrator. The fuzzy ITS barely breaks — but it also cannot notice anything its single test does not ask.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="compare-tech">
+          <p class="kicker">5.4 · Technologies and trade-offs</p>
+          <h3>The stack is an argument, not a shopping list</h3>
+          <div class="prose">
+            <p>Tables 4.2 and 4.4 list hardware, software, and AI methods. The interesting question is not “which stack is modern?” but “what did each choice make possible, and what did it make expensive?”</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Technology comparison, condensed from Tables 4.2 and 4.4</caption>
+              <thead><tr><th>Layer</th><th>MEALF</th><th>ELA Tutor</th><th>Fuzzy ITS</th></tr></thead>
+              <tbody>
+                <tr><td>Hardware</td><td>Eye tracker, microphone/headset, LMS and ML servers</td><td>Standard servers and client browsers; external LLM API</td><td>Standard server and browser; no special hardware</td></tr>
+                <tr><td>Core software</td><td>LMS, NLP/ASR pipelines, ML runtime, dashboards</td><td>Moodle 4.5.5+, Docker 4.57.0, n8n 1.100.1, PostgreSQL 8.14, Django 5.2.9, Node.js 22.12.0, Python 3.11.0, GPT-4.1</td><td>Web application + fuzzy inference engine; implementation details not reported</td></tr>
+                <tr><td>AI method</td><td>Random Forest, Decision Tree, LIME, SHAP; K-means for exploratory profiles</td><td>Multi-agent LLM orchestration, tabular Q-learning, rule-based fallback, confidence gating</td><td>Fuzzy sets, membership functions, expert fuzzy rule base</td></tr>
+                <tr><td>Design basis</td><td>Human-centred XAI and teacher agency</td><td>Multi-agent microservices; IEEE Ethically Aligned Design</td><td>Fuzzy knowledge modelling; CIAO! and Lynch &amp; Ghergulescu evaluation criteria</td></tr>
+                <tr><td>What it buys</td><td>Rich evidence and defensible explanations</td><td>Deployability, modularity, natural language</td><td>Simplicity, transparency, low cost</td></tr>
+                <tr><td>What it costs</td><td>Infrastructure, integration, training, privacy burden</td><td>API cost, latency, vendor dependence, prompt fragility</td><td>Fixed rules, narrow input, no learning</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:-.4rem">Sources: <button class="cite" data-ref="tab-4-2">Table 4.2</button> <button class="cite" data-ref="tab-4-4">Table 4.4</button> · Doc pp. 70–78. Version strings are reproduced as the paper reports them; “PostgreSQL 8.14” and “Docker 4.57.0” do not match the current public version numbering and should be quoted as reported, not verified.</p>
+
+          <div class="grid grid-2" style="margin-top:1.2rem">
+            <div class="card flat">
+              <div class="card-kicker">Architectural reading</div>
+              <h4>Monolith vs services vs rules</h4>
+              <p>MEALF is a layered monolith with clear internal boundaries. ELA is a microservice constellation with an orchestrator. The fuzzy ITS is a small rule engine with almost no distribution. Distribution buys replaceability; it also buys network failure, latency, and operational complexity.</p>
+            </div>
+            <div class="card flat">
+              <div class="card-kicker">Architectural reading</div>
+              <h4>Where the model lives</h4>
+              <p>MEALF trains models offline and serves predictions. ELA stores a policy learned online and calls a model it does not own. The fuzzy ITS stores no learned model at all — its intelligence is the rule base. Three different answers to “what is the model?”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub" id="compare-ledger">
+          <p class="kicker">5.5 · The ledger</p>
+          <h3>Every strength is paid for somewhere</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Strengths, limitations, and the claim each system can actually support</caption>
+              <thead><tr><th></th><th>MEALF</th><th>ELA Tutor</th><th>Fuzzy ITS</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Strongest claim</strong></td><td class="win">Learning gain plus transparency</td><td class="win">Acceptance plus technical feasibility</td><td class="win">Efficiency, accuracy, and retention</td></tr>
+                <tr><td><strong>Best evidence</strong></td><td>Controlled pretest–posttest, d = 1.11</td><td>150 real users, three evaluation phases</td><td>Matched control, six criteria, logs</td></tr>
+                <tr><td><strong>Weakest point</strong></td><td>Bundled treatment; heavy infrastructure</td><td>No learning outcome; simulation-only RL</td><td>Fixed rules; one input; one domain</td></tr>
+                <tr><td><strong>Transparency</strong></td><td>Highest — by design</td><td>Medium — separation and logs</td><td>High in principle, low in practice (no UI)</td></tr>
+                <tr><td><strong>Deployability</strong></td><td>Lowest</td><td>Highest</td><td>High, but domain-specific</td></tr>
+                <tr><td><strong>Adapts over time</strong></td><td>Yes, on retraining</td><td>Yes, online Q-updates (simulated)</td><td>No — rules are fixed</td></tr>
+                <tr><td><strong>Human control</strong></td><td>Structural teacher override</td><td>Indirect; ethical filter</td><td>None</td></tr>
+                <tr><td><strong>Best fit</strong></td><td>Evidence-rich programs with sensors and trained teachers</td><td>Institutions already on Moodle that need help now</td><td>Structured domains with a tight budget</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:-.4rem">Sources: <button class="cite" data-ref="doc-compare">Chapter IV</button> · Doc pp. 63–87; synthesis in Chapter V, pp. 88–97.</p>
+
+          <div class="callout mistake">
+            <div class="tag">Common mistake</div>
+            <p>“MEALF wins because d = 1.11 is the biggest number.” Effect size answers “how large was the change in this study,” not “how good is this architecture.” The fuzzy study's 14.29% vs 32.86% dropout is a different kind of claim; ELA's 3.90 is a third. <strong>Do not compare numbers that measure different things.</strong></p>
+          </div>
+        </div>
+
+        <div class="sub" id="compare-fit">
+          <p class="kicker">5.6 · The decision guide</p>
+          <h3>Which architecture fits your situation?</h3>
+          <div class="prose">
+            <p>There is no universal winner, but there is a defensible choice for a given constraint. Pick the scenario closest to yours. The recommendation is a starting point for an argument, not a verdict.</p>
+          </div>
+
+          <div class="grid grid-3" style="margin-top:1rem">
+            <button class="fit-card" data-fit="0" aria-pressed="true">
+              <span class="fc-tag">Scenario A</span>
+              <strong>We already run Moodle and need help this term</strong>
+              <span>Existing LMS · limited time · many students</span>
+            </button>
+            <button class="fit-card" data-fit="1" aria-pressed="false">
+              <span class="fc-tag">Scenario B</span>
+              <strong>Teachers must see why, and we can afford sensors</strong>
+              <span>Transparency · teacher control · rich evidence</span>
+            </button>
+            <button class="fit-card" data-fit="2" aria-pressed="false">
+              <span class="fc-tag">Scenario C</span>
+              <strong>One programming course, tight budget, clear prerequisites</strong>
+              <span>Low cost · narrow domain · fast sequencing</span>
+            </button>
+          </div>
+
+          <div class="fit-result" id="fit-result">
+            <div class="eyebrow plain" style="margin-bottom:.4rem">Recommended architecture</div>
+            <h4>ELA Tutor</h4>
+            <p>It is the only one designed to sit inside an existing Moodle installation. Docker + microservices + n8n mean it can be deployed without rebuilding the LMS, and Moodle supplies the course context. Accept the trade-off: the learning evidence is the weakest of the three.</p>
+            <div class="why">Reference: <button class="cite" data-ref="doc-compare">Doc p. 63</button></div>
+          </div>
+
+          <div class="callout exam">
+            <div class="tag">Exam tip</div>
+            <p>If the question is “which would you recommend?”, answer in three moves: <strong>(1) name the constraint</strong> — LMS, budget, transparency; <strong>(2) name the system that fits it</strong>; <strong>(3) name what you give up</strong>. The trade-off sentence is what separates a defensible recommendation from a preference.</p>
+          </div>
+        </div>
+
+        <div class="sub" id="compare-discussion">
+          <p class="kicker">5.7 · The overall discussion</p>
+          <h3>No overall winner — and that is the finding</h3>
+          <div class="prose">
+            <p>Chapter IV's conclusion is not a ranking. It is that the three systems occupy different points in a design space defined by evidence richness, intelligence type, transparency, and deployability. MEALF maximises evidence and explanation at the cost of infrastructure. ELA maximises deployability and natural interaction at the cost of learning evidence. The fuzzy ITS maximises simplicity and efficiency at the cost of adaptability and scope.</p>
+            <p>That is a more useful conclusion than a winner, because it tells a future designer what to combine. The document's final chapter does exactly that: keep ELA's modular deployment, MEALF's explainability and teacher control, and the fuzzy ITS's transparent knowledge modelling — then evaluate the result longitudinally.</p>
+          </div>
+
+          <div class="board">
+            <div class="chain">
+              <div class="step"><span class="s-n">axis 1</span><strong>Evidence richness</strong><span>multimodal → interaction → one test</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">axis 2</span><strong>Intelligence</strong><span>ML → RL + LLM → fuzzy rules</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">axis 3</span><strong>Transparency</strong><span>XAI → separation → readable rules</span></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="step"><span class="s-n">axis 4</span><strong>Deployability</strong><span>low → high → high but narrow</span></div>
+            </div>
+            <p class="mono muted" style="margin:.9rem 0 0;font-size:.62rem">Plot any future system on these four axes. The comparison is a design space, not a league table.</p>
+          </div>
+        </div>
+
+        <div class="complete-row">
+          <button class="btn small ghost" data-complete="compare">Mark section complete</button>
+          <span class="hint">Next: what the document concludes, and what to build next.</span>
+        </div>
+      </section>
+
+      <!-- ============ 06 · SYNTHESIS ============ -->
+      <section id="synthesis" class="section">
+        <div class="sec-head">
+          <span class="sec-num">06</span>
+          <p class="eyebrow">Chapter V · Summary, Conclusion, Recommendations</p>
+          <h2>Synthesis: what to keep, what to fix, what to build</h2>
+          <p class="lede">The last chapter turns comparison into direction. Five findings, three sets of recommendations, and one blueprint for a future system. This is the material you use when the question moves from “describe” to “what should we do?”</p>
+          <div class="sec-meta">
+            <span>Doc pp. 88–97</span>
+            <span>Chapter V</span>
+            <span>Recommendations per system</span>
+          </div>
+        </div>
+
+        <div class="sub" id="recs">
+          <p class="kicker">6.1 · The findings</p>
+          <h3>Five claims the document is willing to defend</h3>
+          <div class="grid grid-2">
+            <div class="card"><div class="card-kicker">Finding 01</div><h4>Same skeleton, different intelligence</h4><p>All three are learner-model → decision → interface → feedback loops. The meaningful difference is where the decision intelligence sits: supervised ML, RL + LLM agents, or fuzzy rules.</p></div>
+            <div class="card"><div class="card-kicker">Finding 02</div><h4>Evidence quality ≠ evidence quantity</h4><p>MEALF collects the most data and has the strongest learning evidence, but the treatment is bundled. The fuzzy ITS collects one number and isolates its mechanism best. ELA collects rich interaction data and measures no learning.</p></div>
+            <div class="card"><div class="card-kicker">Finding 03</div><h4>Transparency is architectural</h4><p>MEALF builds explanation into every layer; the fuzzy ITS has readable rules but no interface to show them; ELA separates deciding from writing and logs the decision. Transparency is a structure, not a feature added at the end.</p></div>
+            <div class="card"><div class="card-kicker">Finding 04</div><h4>Deployability trades against evidence</h4><p>The easiest system to deploy (ELA) has the weakest learning evidence. The strongest learning evidence (MEALF) demands the heaviest infrastructure. The fuzzy ITS sits between, with a narrow scope.</p></div>
+            <div class="card"><div class="card-kicker">Finding 05</div><h4>Adaptive is not the same as learning</h4><p>The fuzzy ITS adapts without learning from interaction. ELA's RL learns in simulation. MEALF retrains offline. “Adaptive” describes behaviour; “learns” describes how the behaviour changes over time.</p></div>
+            <div class="card flat"><div class="card-kicker">The conclusion</div><h4>Fit for purpose, not a champion</h4><p>Choose by constraint and by the claim you need to support. Then evaluate the thing you actually deployed — with a control group, a learning measure, and a duration long enough to matter.</p></div>
+          </div>
+
+          <div class="callout teacher">
+            <div class="tag">Teacher's note</div>
+            <p>The five findings are also a template for a literature review. For any adaptive system, ask: what is the skeleton, what evidence enters, what makes the decision, who can see it, and what did the evaluation actually measure? You can apply that to a paper you have never seen.</p>
+          </div>
+        </div>
+
+        <div class="sub">
+          <p class="kicker">6.2 · Recommendations</p>
+          <h3>What each system should do next</h3>
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-kicker">MEALF · next</div>
+              <h4>Make it lighter and test the parts</h4>
+              <ul class="small" style="padding-left:1.1rem;line-height:1.6;color:var(--ink-2)">
+                <li>Modularise the layers so sensors and analytics can be swapped independently.</li>
+                <li>Optimise for mobile and low-bandwidth classrooms.</li>
+                <li>Calibrate indicators and explanations for local culture and language.</li>
+                <li>Run component-level (ablation) studies to isolate what causes the gain.</li>
+                <li>Strengthen cost, consent, and privacy safeguards.</li>
+              </ul>
+              <p class="mono muted" style="font-size:.6rem;margin-top:.6rem"><button class="cite" data-ref="doc-rec">Doc pp. 92–97</button></p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">ELA Tutor · next</div>
+              <h4>Prove that it teaches</h4>
+              <ul class="small" style="padding-left:1.1rem;line-height:1.6;color:var(--ink-2)">
+                <li>Add a real pretest–posttest with a control group.</li>
+                <li>Replace keyword rewards with validated learning and affect signals.</li>
+                <li>Build the teacher dashboard and supervision workflow.</li>
+                <li>Evaluate privacy-preserving or local LLM options.</li>
+                <li>Monitor cost, latency, and failure modes in production.</li>
+              </ul>
+              <p class="mono muted" style="font-size:.6rem;margin-top:.6rem"><button class="cite" data-ref="doc-rec">Doc pp. 92–97</button></p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Fuzzy ITS · next</div>
+              <h4>Widen the evidence and the scope</h4>
+              <ul class="small" style="padding-left:1.1rem;line-height:1.6;color:var(--ink-2)">
+                <li>Extend beyond one programming course to more subjects.</li>
+                <li>Add learning or tuning of rules and membership functions.</li>
+                <li>Incorporate behaviour, affect, and richer interaction signals.</li>
+                <li>Add an explanation interface for students and teachers.</li>
+                <li>Add a pretest and random assignment to strengthen the design.</li>
+              </ul>
+              <p class="mono muted" style="font-size:.6rem;margin-top:.6rem"><button class="cite" data-ref="doc-rec">Doc pp. 92–97</button></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub" id="blueprint">
+          <p class="kicker">6.3 · The blueprint</p>
+          <h3>What a future system should combine</h3>
+          <div class="prose">
+            <p>The document does not propose a fourth architecture in detail, but it names the features a future system should carry. Read them as five commitments — each one borrowed from the system that does it best.</p>
+          </div>
+
+          <div class="board">
+            <div class="chain">
+              <div class="step"><span class="s-n">from ELA</span><strong>Deployable modularity</strong><span>containers, orchestration, LMS integration</span></div>
+              <div class="arrow" aria-hidden="true">+</div>
+              <div class="step"><span class="s-n">from MEALF</span><strong>Governed multimodal evidence</strong><span>several signals, with consent and lineage</span></div>
+              <div class="arrow" aria-hidden="true">+</div>
+              <div class="step"><span class="s-n">from fuzzy</span><strong>Transparent knowledge model</strong><span>concept dependencies and partial mastery</span></div>
+              <div class="arrow" aria-hidden="true">+</div>
+              <div class="step"><span class="s-n">from MEALF</span><strong>Explain + override</strong><span>reason at the point of decision; human control</span></div>
+              <div class="arrow" aria-hidden="true">+</div>
+              <div class="step"><span class="s-n">from ELA</span><strong>Online adaptation</strong><span>confidence-gated learning from feedback</span></div>
+            </div>
+            <p class="mono muted" style="margin:.9rem 0 0;font-size:.62rem">And underneath all five: a longitudinal, controlled evaluation that measures learning — not just acceptance.</p>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:1.2rem">
+            <div class="card flat">
+              <div class="card-kicker">Design principle</div>
+              <h4>Explain at the moment of decision</h4>
+              <p>An explanation buried in a settings page is not an explanation. The reason should appear next to the recommendation, in the language of the person who must act on it — learner, teacher, or administrator.</p>
+            </div>
+            <div class="card flat">
+              <div class="card-kicker">Design principle</div>
+              <h4>Keep the human able to say no</h4>
+              <p>Override is not a failure of automation; it is the safety valve that makes automation acceptable. MEALF's accept / modify / reject loop is the model to copy.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <p class="kicker">6.4 · Defense rehearsal</p>
+          <h3>Four questions you should be able to answer cold</h3>
+
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.7rem">Question 1 · Which of the three is best?</p>
+            <div class="prose" style="max-width:none"><p>There is no overall winner, because they optimise different things and produce different kinds of evidence. MEALF has the strongest learning gain and the most transparency, but the heaviest infrastructure and a bundled treatment. ELA Tutor is the most deployable and the most accepted by students, but it has no learning-outcome measure and its RL was tested only in simulation. The fuzzy ITS has the cleanest controlled comparison and the best efficiency and retention results, but its rules are fixed, it takes one input, and it covers one domain. The right choice depends on the constraint: existing Moodle, need for teacher-visible reasons, or a narrow domain with a tight budget.</p></div>
+          </div>
+
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.7rem">Question 2 · What does the document contribute?</p>
+            <div class="prose" style="max-width:none"><p>A comparative architecture framework. It reduces three heterogeneous systems to a shared five-part skeleton — learner model, data store, decision layer, interface, feedback — and then compares them on evidence, intelligence, transparency, and deployability. It also separates what each evaluation can claim: learning gain, acceptance, or efficiency. That framework is reusable beyond these three papers.</p></div>
+          </div>
+
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.7rem">Question 3 · Why not just use an LLM for everything?</p>
+            <div class="prose" style="max-width:none"><p>Because generation and decision are different problems. An LLM can write an explanation, but it cannot reliably decide which pedagogical strategy a particular learner needs, and it cannot show its reasoning with the traceability a teacher requires. ELA Tutor's architecture makes the separation explicit: the router and RL meta-agent decide, the LLM writes, and the decision is logged. Cost, latency, hallucination, and privacy are additional reasons not to make the LLM the whole system.</p></div>
+          </div>
+
+          <div class="board">
+            <p class="board-title" style="margin-bottom:.7rem">Question 4 · What would you build?</p>
+            <div class="prose" style="max-width:none"><p>A modular system with ELA's deployment model, MEALF's evidence governance and explanation layer, and the fuzzy ITS's dependency-aware knowledge model. Adaptation would be confidence-gated and logged; teachers would have accept / modify / reject control; and the evaluation would be a longitudinal controlled study with a pretest, a learning outcome, and a retention measure. The point is not to combine every feature — it is to combine the three strengths without inheriting the three blind spots.</p></div>
+          </div>
+
+          <div class="callout exam">
+            <div class="tag">Exam tip</div>
+            <p>Every one of those answers follows the same shape: <strong>claim → evidence → limitation → implication.</strong> Practice that shape out loud. It is more convincing than a longer answer with no structure.</p>
+          </div>
+        </div>
+
+        <div class="sub">
+          <p class="kicker">6.5 · One page</p>
+          <h3>The cheat sheet</h3>
+          <div class="cheat" id="cheat">
+            <div class="cheat-grid">
+              <div class="cheat-col">
+                <h5>MEALF</h5>
+                <ul>
+                  <li>5 layers: collect → explain → recommend → interface → feedback.</li>
+                  <li>4 modalities: text, speech, gaze, behaviour.</li>
+                  <li>RF + DT + LIME + SHAP; teacher accepts / modifies / rejects.</li>
+                  <li>100 students, 16 weeks, 3 universities.</li>
+                  <li>Gain 12.4 vs 7.1 · t(98)=5.55 · d=1.11.</li>
+                  <li>Say: strongest learning evidence, bundled treatment.</li>
+                </ul>
+              </div>
+              <div class="cheat-col">
+                <h5>ELA Tutor</h5>
+                <ul>
+                  <li>5 blocks + ethics band; router at the centre.</li>
+                  <li>Moodle context; Django/Node API; n8n; Docker; PostgreSQL.</li>
+                  <li>Meta-Agent + tabular Q-learning; rewards +1 / 0 / −1.</li>
+                  <li>Confidence gating avoids random exploration.</li>
+                  <li>150 students; usability 3.77, satisfaction 3.82, access 3.90.</li>
+                  <li>Say: most deployable, learning effect unmeasured.</li>
+                </ul>
+              </div>
+              <div class="cheat-col">
+                <h5>Fuzzy ITS</h5>
+                <ul>
+                  <li>6 components; 31 chapters; dependency network.</li>
+                  <li>4 sets: Unknown, Insufficiently Known, Known, Learned.</li>
+                  <li>73 → 0.4 / 0.6; rules are fixed by experts.</li>
+                  <li>140 students, 6 weeks, matched control.</li>
+                  <li>Test 8.31 vs 7.15 · 3.13 vs 4.57 interactions · dropout 14.29% vs 32.86%.</li>
+                  <li>Say: cleanest isolation, narrowest scope.</li>
+                </ul>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--rule);margin-top:1rem;padding-top:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
+              <p class="mono muted" style="font-size:.6rem;margin:0">THE ONE SENTENCE: all three share the loop; they differ in evidence, intelligence, and human control — so choose by constraint, and judge by what the evaluation actually measured.</p>
+              <button class="btn small ghost" id="print-cheat">Print this sheet</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="complete-row">
+          <button class="btn small ghost" data-complete="synthesis">Mark section complete</button>
+          <span class="hint">Next: test yourself in the Exam Room.</span>
+        </div>
+      </section>
+
+      <!-- ============ 07 · EXAM ROOM ============ -->
+      <section id="exam" class="section">
+        <div class="sec-head">
+          <span class="sec-num">07</span>
+          <p class="eyebrow">Retrieval practice</p>
+          <h2>Exam Room: prove you can say it</h2>
+          <p class="lede">Recognition is not recall. The quiz gives an explanation for every answer, the flashcards force you to produce the definition, and the glossary is the vocabulary you must be able to use without hesitating.</p>
+          <div class="sec-meta">
+            <span>Quiz · flashcards · glossary</span>
+            <span>Reference library</span>
+            <span>Progress saved locally</span>
+          </div>
+        </div>
+
+        <div class="sub" id="quiz">
+          <p class="kicker">7.1 · Multiple choice</p>
+          <h3>The full question bank</h3>
+          <div class="prose">
+            <p>Answer without scrolling back if you can. Each explanation tells you not only the right answer but the distinction being tested — that is the part worth remembering.</p>
+          </div>
+          <div class="quiz" id="quiz-widget"></div>
+        </div>
+
+        <div class="sub" id="flashcards">
+          <p class="kicker">7.2 · Flashcards</p>
+          <h3>Say the definition before you flip</h3>
+          <div class="flash-wrap">
+            <div id="flashcard"></div>
+            <div class="card flat">
+              <div class="card-kicker">How to use the deck</div>
+              <h4>Active recall, not rereading</h4>
+              <p>Read the term, say the definition out loud, then flip. If you miss it, say the correct version twice before moving on. Shuffle once you can get through the deck without a miss.</p>
+              <p class="mono muted" style="font-size:.62rem;margin-top:.8rem">36 terms · keyboard: Tab to the card, Enter to flip.</p>
+              <div class="callout remember" style="margin-top:.9rem">
+                <div class="tag">High-yield terms</div>
+                <p>Learner model · membership function · Q-learning · confidence gating · effect size · quasi-experimental · human-in-the-loop.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub" id="glossary">
+          <p class="kicker">7.3 · Glossary</p>
+          <h3>The vocabulary of the defense</h3>
+          <div class="prose">
+            <p>Every term here appears in the document or is required to explain it. The citation chip opens the section where it is used.</p>
+          </div>
+          <div class="glossary" id="glossary-list"></div>
+        </div>
+
+        <div class="sub" id="refs">
+          <p class="kicker">7.4 · Reference library</p>
+          <h3>Every page, figure, and table in one place</h3>
+          <div class="prose">
+            <p>Click any row to open the reference, its caption, and — for figures — the image itself. Page numbers refer to the printed pages of the final project document. Figure and table entries also give the original paper's page.</p>
+          </div>
+          <div class="ref-lib" id="ref-list"></div>
+          <p class="mono muted" style="font-size:.64rem;margin-top:.7rem">Original sources: Boumediene et al. (2026), <em>Acta Psychologica</em> 270, 107964 · López-Goyez et al. (2026), <em>Applied Sciences</em> 16(3), 1323 · Chrysafiadi et al. (2023), <em>Education and Information Technologies</em> 28(6), 6453–6483.</p>
+        </div>
+
+        <div class="complete-row">
+          <button class="btn small ghost" data-complete="exam">Mark section complete</button>
+          <span class="hint">You have reached the end of the guided path.</span>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <footer class="footer">
+        <div class="footer-grid">
+          <div>
+            <p class="eyebrow plain">Three Systems, One Question</p>
+            <p>A study companion to the comparative analysis of MEALF, the ELA Tutor, and a fuzzy-based intelligent tutoring system. Built from the final project document and its three source papers.</p>
+            <p class="mono" style="font-size:.6rem;color:var(--faint)">CS 312 · Architecture and Organization · <span id="year">2026</span></p>
+          </div>
+          <div>
+            <h5>Source documents</h5>
+            <p><a href="#refs">Project documentation</a><br>Chapters I–V · pp. 1–101</p>
+            <p><a href="#refs">Boumediene et al. (2026)</a><br>Acta Psychologica 270, 107964</p>
+            <p><a href="#refs">López-Goyez et al. (2026)</a><br>Applied Sciences 16(3), 1323</p>
+            <p><a href="#refs">Chrysafiadi et al. (2023)</a><br>Education and Information Technologies 28(6)</p>
+          </div>
+          <div>
+            <h5>How to use it</h5>
+            <p>Read the primer, then each study. Click the architectures. Trace a learner. Use the Comparison Lab before the defense. The quiz, flashcards, and glossary are for the last pass.</p>
+            <p class="mono" style="font-size:.6rem;color:var(--faint)">Progress is stored in this browser only. No account, no server, no tracking.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<!-- ================= DRAWER ================= -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-head">
+    <div>
+      <p class="eyebrow plain" id="drawer-kicker">Source</p>
+      <h3 id="drawer-title">Reference</h3>
+    </div>
+    <button class="icon-btn" id="drawer-close" aria-label="Close source panel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</div>
+
+<!-- ================= SEARCH ================= -->
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search the guide">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search-input" type="search" placeholder="Search concepts, systems, page references…" autocomplete="off" aria-label="Search">
+      <span class="esc">ESC</span>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span>↑ ↓ to move</span><span>Enter to open</span><span>Ctrl K anywhere</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
